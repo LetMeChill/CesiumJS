@@ -1,4 +1,6 @@
-import ProtectionReviewPanel from './ProtectionReviewPanel';
+import type { ReactNode } from 'react';
+import type { ShelterCandidate } from './shelterPriorities';
+import { ShelterCandidateFacts } from './ShelterPriorityPanel';
 import { useState } from 'react';
 import {
   distanceMeters,
@@ -35,6 +37,7 @@ export function PopulationControls({
   onSelect,
   buildings,
   setBuildings,
+  review,
 }: {
   data: PopulationData | null;
   error: string | null;
@@ -54,6 +57,7 @@ export function PopulationControls({
   onSelect: (s: PopulationSelection) => void;
   buildings: boolean;
   setBuildings: (b: boolean) => void;
+  review: ReactNode;
 }) {
   const total =
     data?.dongs.reduce((s, d) => s + d.properties.statistics[month].totalPopulation, 0) ?? 0;
@@ -165,7 +169,7 @@ export function PopulationControls({
           지도나 시설을 선택한 뒤 확인하세요. 실제 보행 경로·시간이 아닙니다.
         </p>
       </section>
-      {data && <ProtectionReviewPanel data={data} month={month} onSelect={onSelect} />}
+      {review}
       <section className="control-section population-dong-list">
         <h3>행정동 선택</h3>
         <label className="population-label" htmlFor="dong-search">
@@ -262,6 +266,8 @@ export function PopulationDetail({
   radius,
   onSelect,
   onClose,
+  candidate,
+  candidateSelected = false,
 }: {
   data: PopulationData;
   month: PopulationMonth;
@@ -269,6 +275,8 @@ export function PopulationDetail({
   radius: 0 | 300 | 500;
   onSelect: (s: PopulationSelection) => void;
   onClose: () => void;
+  candidate?: ShelterCandidate | null;
+  candidateSelected?: boolean;
 }) {
   const dong = data.dongs.find((d) => d.properties.dongCode === selection.dongCode);
   const stats = dong?.properties.statistics[month];
@@ -283,7 +291,11 @@ export function PopulationDetail({
   return (
     <aside className="dashboard-detail population-detail">
       <div className="detail-actions">
-        <h2>{dong?.properties.dongName.replaceAll('·', '.') ?? '선택 지점 정보'}</h2>
+        <h2>
+          {candidate
+            ? '쉼터 후보 정보'
+            : (dong?.properties.dongName.replaceAll('·', '.') ?? '선택 지점 정보')}
+        </h2>
         <button
           type="button"
           className="detail-dismiss"
@@ -293,6 +305,16 @@ export function PopulationDetail({
           닫기
         </button>
       </div>
+      {candidate && (
+        <section className="shelter-candidate-detail" aria-label="선택한 쉼터 후보 정보">
+          <span>
+            {candidateSelected ? '선택에 포함된 후보 · 선택 당시 점수' : '쉼터 추가 검토 후보'}
+          </span>
+          <h3>{candidate.name}</h3>
+          <p className="population-note">{candidate.dong}</p>
+          <ShelterCandidateFacts candidate={candidate} />
+        </section>
+      )}
       <p className="population-note">{monthName(month)} 주민등록 인구</p>
       {stats && (
         <>
@@ -411,9 +433,8 @@ export function PopulationDetail({
         )}
       </section>
       <p className="data-note">
-        정책 검토에는 고령 인구 수·비율과 시설 운영시간·접근성을 함께 고려해야 합니다. 현재 화면의
-        확충 검토 순서는 시설 개수 대비 고령 인구를 비교한 참고 지표이며, 최종 정책 추천이나 설치
-        입지를 뜻하지 않습니다.
+        쉼터 후보는 고정 자료의 온도·연령별 신규 수혜 점수로 추천합니다. 그늘막 확충 참고 지역은
+        선택한 인구 기준월의 시설 수 대비 고령 인구를 비교합니다.
       </p>
     </aside>
   );

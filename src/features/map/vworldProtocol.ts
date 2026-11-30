@@ -1,3 +1,4 @@
+import type { ShelterCandidateLayerCommand } from './layers/createShelterCandidateLayer';
 import type { PopulationLayerCommand, PopulationSelection } from '../population/populationData';
 import type { LstColorStop } from './utils/lstColor';
 import type { DatasetSummary } from '../dataset/api/datasetApi';
@@ -12,6 +13,7 @@ export interface MapSnapshot {
 
 // 같은 출처의 지도 프레임과 React 패널이 주고받는 메시지다.
 export type MapCommand =
+  | ShelterCandidateLayerCommand
   | { type: 'tree-availability'; visible: boolean }
   | { type: 'focus-tree-availability' }
   | { type: 'capture-selection'; requestId: string; gridId: string }
@@ -30,6 +32,7 @@ export type MapCommand =
   | { type: 'focus'; target: 'whole' | 'sk' | 'presentation' }
   | { type: 'zoom'; direction: 'in' | 'out' };
 export type MapEvent =
+  | { type: 'shelter-candidate-selected'; candidateId: string }
   | { type: 'tree-availability'; count: number; error: string | null }
   | { type: 'selection-snapshot'; requestId: string; gridId: string; snapshot: MapSnapshot | null }
   | { type: 'population-selected'; selection: PopulationSelection }

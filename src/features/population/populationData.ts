@@ -163,6 +163,7 @@ function validatePopulation(value: PopulationData): PopulationData {
 export function usePopulationData(enabled: boolean, regionId?: number) {
   const [state, setState] = useState<{
     key: string;
+    regionId?: number;
     data: PopulationData | null;
     error: string | null;
   } | null>(null);
@@ -194,11 +195,12 @@ export function usePopulationData(enabled: boolean, regionId?: number) {
               ? '선택한 지역의 인구·시설 자료를 아직 제공할 수 없습니다.'
               : '인구·시설 자료를 불러오지 못했습니다. 다시 시도해주세요.',
         );
-      return validatePopulation(body.result);
+      return { data: validatePopulation(body.result), regionId: id };
     }
     load().then(
       (value) => {
-        if (!controller.signal.aborted) setState({ key, data: value, error: null });
+        if (!controller.signal.aborted)
+          setState({ key, regionId: value.regionId, data: value.data, error: null });
       },
       (error) => {
         if (!controller.signal.aborted)
@@ -217,6 +219,7 @@ export function usePopulationData(enabled: boolean, regionId?: number) {
     return () => controller.abort();
   }, [enabled, data, key, regionId, attempt]);
   return {
+    regionId: regionId ?? current?.regionId,
     data: enabled ? data : null,
     error: enabled ? (current?.error ?? null) : null,
     loading: enabled && current === null,

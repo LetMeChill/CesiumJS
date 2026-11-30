@@ -1,3 +1,6 @@
+import { useShelterPriorities, type ShelterCandidate } from '../../population/shelterPriorities';
+import ShelterPriorityPanel from '../../population/ShelterPriorityPanel';
+import ProtectionReviewPanel from '../../population/ProtectionReviewPanel';
 import {
   PopulationControls,
   PopulationLegend,
@@ -5,6 +8,7 @@ import {
 } from '../../population/PopulationPanels';
 import {
   usePopulationData,
+  inPopulationDong,
   type PopulationMonth,
   type PopulationMetric,
   type PopulationSelection,
@@ -47,6 +51,20 @@ export default function VworldMap() {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [dataset, setDataset] = useState<DatasetSummary | null>(null);
   const population = usePopulationData(mode === 'population', dataset?.region.regionId);
+  const [reviewType, setReviewType] = useState<'heat_shelter' | 'shade'>('heat_shelter');
+  const [candidateVisible, setCandidateVisible] = useState(true);
+  const [focusedCandidateId, setFocusedCandidateId] = useState<string | null>(null);
+  const shelterPriorities = useShelterPriorities(
+    mode === 'population' && !!population.data && reviewType === 'heat_shelter',
+    population.regionId,
+  );
+  const candidateItems = [
+    ...(shelterPriorities.data?.candidates ?? []),
+    ...shelterPriorities.selected,
+  ];
+  const focusedCandidate = candidateItems.find((c) => c.candidateId === focusedCandidateId) ?? null;
+  const candidateFocusHandler = useRef<(id: string) => void>(() => {});
+
   const [selected, setSelected] = useState<GridMapItem | null>(null);
   const detail = useGridDetail(dataset?.datasetId, selected?.gridId ?? null, !spatialPreview);
   const [detailOpen, setDetailOpen] = useState(false);
@@ -157,9 +175,12 @@ export default function VworldMap() {
         setHeatmapReady(true);
         setLoading(false);
         setError(null);
+      } else if (event?.type === 'shelter-candidate-selected') {
+        if (modeRef.current === 'population') candidateFocusHandler.current(event.candidateId);
       } else if (event?.type === 'surface-warning') setSurfaceWarning(event.message);
       else if (event?.type === 'population-selected') {
         if (modeRef.current === 'population') {
+          setFocusedCandidateId(null);
           setPopulationSelection(event.selection);
           setPopulationDetailOpen(true);
         }
@@ -237,6 +258,24 @@ export default function VworldMap() {
   useEffect(() => {
     if (heatmapReady) send({ type: 'tree-availability', visible: treesVisible && mode === 'heat' });
   }, [heatmapReady, treesVisible, mode]);
+  useEffect(() => {
+    if (heatmapReady)
+      send({
+        type: 'shelter-candidates',
+        visible: mode === 'population' && reviewType === 'heat_shelter' && candidateVisible,
+        candidates: shelterPriorities.data?.candidates ?? [],
+        selected: shelterPriorities.selected,
+        focusedId: focusedCandidate?.candidateId ?? null,
+      });
+  }, [
+    heatmapReady,
+    mode,
+    reviewType,
+    candidateVisible,
+    shelterPriorities.data,
+    shelterPriorities.selected,
+    focusedCandidate,
+  ]);
   function switchMode(next: 'heat' | 'population') {
     modeRef.current = next;
     setMode(next);
@@ -244,6 +283,7 @@ export default function VworldMap() {
     if (next === 'population' && heatmapReady) send({ type: 'focus', target: 'whole' });
   }
   function selectPopulation(selection: PopulationSelection) {
+    setFocusedCandidateId(null);
     setPopulationSelection(selection);
     setPopulationDetailOpen(true);
     if (heatmapReady)
@@ -254,6 +294,31 @@ export default function VworldMap() {
         range: selection.point.source === 'dong' ? 5000 : 1200,
       });
   }
+  function focusCandidate(candidate: ShelterCandidate) {
+    setFocusedCandidateId(candidate.candidateId);
+    const dong = population.data?.dongs.find((d) =>
+      inPopulationDong(candidate.longitude, candidate.latitude, d),
+    );
+    setPopulationSelection({
+      dongCode: dong?.properties.dongCode ?? null,
+      facilityId: null,
+      point: { longitude: candidate.longitude, latitude: candidate.latitude, source: 'map' },
+    });
+    setPopulationDetailOpen(true);
+    if (heatmapReady)
+      send({
+        type: 'focus-point',
+        longitude: candidate.longitude,
+        latitude: candidate.latitude,
+        range: 1600,
+      });
+  }
+  useEffect(() => {
+    candidateFocusHandler.current = (id) => {
+      const candidate = candidateItems.find((c) => c.candidateId === id);
+      if (candidate && reviewType === 'heat_shelter' && candidateVisible) focusCandidate(candidate);
+    };
+  });
   const reference = dataset
     ? new Date(dataset.referenceTime).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
     : '불러오는 중';
@@ -310,6 +375,28 @@ export default function VworldMap() {
             onSelect={selectPopulation}
             buildings={buildingVisible}
             setBuildings={setBuildingVisible}
+            review={
+              population.data && (
+                <ProtectionReviewPanel
+                  data={population.data}
+                  month={populationMonth}
+                  onSelect={selectPopulation}
+                  type={reviewType}
+                  setType={(type) => {
+                    setReviewType(type);
+                    setFocusedCandidateId(null);
+                  }}
+                >
+                  <ShelterPriorityPanel
+                    state={shelterPriorities}
+                    focusedId={focusedCandidate?.candidateId ?? null}
+                    onFocus={focusCandidate}
+                    visible={candidateVisible}
+                    setVisible={setCandidateVisible}
+                  />
+                </ProtectionReviewPanel>
+              )
+            }
           />
         ) : (
           <>
@@ -666,6 +753,10 @@ export default function VworldMap() {
           selection={populationSelection}
           radius={radius}
           onSelect={selectPopulation}
+          candidate={reviewType === 'heat_shelter' ? focusedCandidate : null}
+          candidateSelected={shelterPriorities.selected.some(
+            (c) => c.candidateId === focusedCandidateId,
+          )}
           onClose={() => setPopulationDetailOpen(false)}
         />
       )}
