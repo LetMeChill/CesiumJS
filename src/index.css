@@ -1,5 +1,13 @@
 @import './styles/typography.css';
 
+/* Match the app layout at 75% browser zoom while the browser stays at 100%. */
+html {
+  --app-ui-scale: 0.75;
+  zoom: var(--app-ui-scale);
+  container-name: app-viewport;
+  container-type: size;
+}
+
 * {
   box-sizing: border-box;
 }

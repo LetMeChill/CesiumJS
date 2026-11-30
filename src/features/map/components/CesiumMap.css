@@ -1,8 +1,8 @@
 .heat-dashboard {
   height: 100%;
   display: grid;
-  --dashboard-sidebar-width: clamp(250px, calc(22vw - 50px), 290px);
-  --dashboard-detail-width: clamp(270px, calc(23vw - 50px), 310px);
+  --dashboard-sidebar-width: clamp(250px, calc(22cqw - 50px), 290px);
+  --dashboard-detail-width: clamp(270px, calc(23cqw - 50px), 310px);
   grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr) var(--dashboard-detail-width);
   grid-template-rows: 64px minmax(0, 1fr);
   color: #243848;
@@ -398,7 +398,7 @@ summary:focus-visible {
   outline: 2px solid #008c9d;
   outline-offset: 3px;
 }
-@media (max-width: 1100px) {
+@container app-viewport (max-width: 1100px) {
   .heat-dashboard {
     grid-template-columns: 220px minmax(0, 1fr) 240px;
   }
@@ -413,7 +413,7 @@ summary:focus-visible {
     margin-left: 10px;
   }
 }
-@media (max-width: 760px) {
+@container app-viewport (max-width: 760px) {
   .heat-dashboard {
     grid-template-columns: 180px minmax(0, 1fr);
     grid-template-rows: 56px minmax(0, 1fr) 190px;
@@ -573,7 +573,7 @@ summary:focus-visible {
   cursor: not-allowed;
 }
 
-@media (min-width: 1101px) {
+@container app-viewport (min-width: 1101px) {
   .heat-dashboard > .dashboard-sidebar,
   .heat-dashboard > .dashboard-detail {
     padding-left: 22px;

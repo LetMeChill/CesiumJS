@@ -1,7 +1,7 @@
 .policy-workspace {
-  width: min(1260px, calc(100vw - 48px));
+  width: min(1260px, calc(100cqw - 48px));
   max-width: none;
-  max-height: calc(100dvh - 40px);
+  max-height: calc(100cqh - 40px);
   padding: 0;
   border: 1px solid #d6dedb;
   border-radius: 18px;
@@ -347,7 +347,7 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 760px) {
+@container app-viewport (max-width: 760px) {
   .policy-contributions {
     gap: 20px;
     padding: 20px 0;
@@ -594,7 +594,7 @@
   cursor: pointer;
   color: #233e35;
 }
-@media (max-width: 1100px) {
+@container app-viewport (max-width: 1100px) {
   .heat-dashboard.detail-collapsed {
     grid-template-columns: 220px minmax(0, 1fr);
   }
@@ -612,7 +612,7 @@
     padding-inline: 25px;
   }
 }
-@media (max-width: 760px) {
+@container app-viewport (max-width: 760px) {
   .heat-dashboard.detail-collapsed {
     grid-template-columns: 180px minmax(0, 1fr);
     grid-template-rows: 56px minmax(0, 1fr);
@@ -621,8 +621,8 @@
     grid-row: 2;
   }
   .policy-workspace {
-    width: calc(100vw - 16px);
-    max-height: calc(100dvh - 16px);
+    width: calc(100cqw - 16px);
+    max-height: calc(100cqh - 16px);
     border-radius: 12px;
   }
   .policy-header {
@@ -765,7 +765,7 @@
 }
 
 .policy-metric.policy-range-metric > strong {
-  font-size: clamp(22px, 2.6vw, 36px);
+  font-size: clamp(22px, 2.6cqw, 36px);
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -782,7 +782,7 @@
   font-size: 13px;
   line-height: 1.6;
 }
-@media (max-width: 760px) {
+@container app-viewport (max-width: 760px) {
   .policy-metrics {
     grid-template-columns: 1fr;
   }
@@ -808,7 +808,7 @@
   color: #b42318;
   font-weight: 700;
 }
-@media (max-width: 760px) {
+@container app-viewport (max-width: 760px) {
   .policy-workspace .policy-feature-table > h3 {
     font-size: 19px;
   }
