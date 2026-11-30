@@ -16,7 +16,8 @@
     "test:map": "node scripts/test-map-performance.mjs",
     "test:analysis": "node scripts/test-grid-analysis.mjs",
     "test:ranges": "node scripts/test-simulation-ranges.mjs",
-    "test:trees": "node scripts/test-tree-availability.mjs"
+    "test:trees": "node scripts/test-tree-availability.mjs",
+    "test:policies": "node scripts/test-policy-review.mjs"
   },
   "dependencies": {
     "cesium": "^1.146.0",

@@ -1,3 +1,4 @@
+import ProtectionReviewPanel from './ProtectionReviewPanel';
 import { useState } from 'react';
 import {
   distanceMeters,
@@ -164,6 +165,7 @@ export function PopulationControls({
           지도나 시설을 선택한 뒤 확인하세요. 실제 보행 경로·시간이 아닙니다.
         </p>
       </section>
+      {data && <ProtectionReviewPanel data={data} month={month} onSelect={onSelect} />}
       <section className="control-section population-dong-list">
         <h3>행정동 선택</h3>
         <label className="population-label" htmlFor="dong-search">
@@ -343,7 +345,6 @@ export function PopulationDetail({
           ) : (
             <p>자료 기준일 {selectedFacility.referenceDate}</p>
           )}
-          <small>운영요일·계절별 조건과 현재 개방 여부는 방문 전 시설에 확인해야 합니다.</small>
         </section>
       )}
       {radius > 0 && (
@@ -410,8 +411,9 @@ export function PopulationDetail({
         )}
       </section>
       <p className="data-note">
-        정책 검토에는 고령 인구 수·비율과 시설 운영시간·접근성을 함께 고려해야 합니다. 현재 화면은
-        통계와 기존 시설을 보여주며 추천 순위는 제공하지 않습니다.
+        정책 검토에는 고령 인구 수·비율과 시설 운영시간·접근성을 함께 고려해야 합니다. 현재 화면의
+        확충 검토 순서는 시설 개수 대비 고령 인구를 비교한 참고 지표이며, 최종 정책 추천이나 설치
+        입지를 뜻하지 않습니다.
       </p>
     </aside>
   );

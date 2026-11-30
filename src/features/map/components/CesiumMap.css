@@ -1,7 +1,9 @@
 .heat-dashboard {
   height: 100%;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 280px;
+  --dashboard-sidebar-width: clamp(280px, calc(22vw - 20px), 320px);
+  --dashboard-detail-width: clamp(300px, calc(23vw - 20px), 340px);
+  grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr) var(--dashboard-detail-width);
   grid-template-rows: 64px minmax(0, 1fr);
   color: #243848;
   background: #f5f8fa;
@@ -158,14 +160,14 @@ input[type='range'] {
   margin: 0;
 }
 .map-dataset-info dt {
-  font-size: 11px;
+  font-size: 13px;
   color: #82909b;
   margin: 14px 0 6px;
 }
 .map-dataset-info dd {
   margin: 0;
   line-height: 1.7;
-  font-size: 12px;
+  font-size: 14px;
 }
 .data-note {
   font-size: 10px;
@@ -569,4 +571,36 @@ summary:focus-visible {
 .tree-visibility-toggle:has(input:disabled) {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (min-width: 1101px) {
+  .heat-dashboard > .dashboard-sidebar,
+  .heat-dashboard > .dashboard-detail {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+.map-dataset-info h3 {
+  font-size: 14px;
+}
+.map-dataset-info .data-note {
+  font-size: 12px;
+}
+
+.temperature-legend:not(.population-legend) .legend-ticks {
+  margin-bottom: 0;
+}
+
+.dashboard-detail .grid-info-heading {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.dashboard-detail .grid-info-list {
+  grid-template-columns: 80px minmax(0, 1fr);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.grid-info-list dt {
+  font-weight: 600;
 }
