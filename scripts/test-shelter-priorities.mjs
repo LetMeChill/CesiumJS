@@ -258,9 +258,45 @@ try {
     window.commands.some((c) => c.type === 'population' && c.month === '202606'),
   );
   assert.equal(requests.length, count, 'Map month must not change fixed recommendation data');
+  // The existing shelter switch is the master map visibility control.
+  await add('candidate-20');
+  await waitCount(4);
+  const masterShelters = page.getByRole('checkbox', { name: /^무더위쉼터/ });
+  const beforeHideRequests = requests.length;
+  await masterShelters.uncheck();
+  await frame.waitForFunction(
+    () => window.commands.filter((c) => c.type === 'shelter-candidates').at(-1)?.visible === false,
+  );
+  assert.equal(await panel.getByLabel('후보 위치 표시').isDisabled(), true);
+  assert.equal(await panel.getByLabel('후보 위치 표시').isChecked(), false);
+  assert.equal(await cards.count(), 4);
+  assert.equal(await chosen.getByRole('button', { name: '어울림경로당', exact: true }).count(), 1);
+  assert.equal(
+    requests.length,
+    beforeHideRequests,
+    'Visibility must not recalculate or clear selected candidates',
+  );
+  await masterShelters.check();
+  await frame.waitForFunction(() => {
+    const c = window.commands.filter((c) => c.type === 'shelter-candidates').at(-1);
+    return c?.visible && c.selected.length === 1 && c.candidates.length === 4;
+  });
+  assert.equal(await panel.getByLabel('후보 위치 표시').isChecked(), true);
+  await chosen.getByRole('button', { name: '전체 초기화' }).click();
+  await waitCount(7);
   await panel.getByLabel('후보 위치 표시').uncheck();
   await frame.waitForFunction(
     () => window.commands.filter((c) => c.type === 'shelter-candidates').at(-1)?.visible === false,
+  );
+  await masterShelters.uncheck();
+  await masterShelters.check();
+  await frame.waitForFunction(
+    () => window.commands.filter((c) => c.type === 'shelter-candidates').at(-1)?.visible === false,
+  );
+  assert.equal(
+    await panel.getByLabel('후보 위치 표시').isChecked(),
+    false,
+    'Retain the separate candidate visibility preference',
   );
   await panel.getByLabel('후보 위치 표시').check();
   await page.getByLabel('검토할 정책').selectOption('shade');
