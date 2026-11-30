@@ -1,3 +1,4 @@
+import { createShelterCandidateLayer } from './layers/createShelterCandidateLayer';
 import { getAvailability } from '../simulation/api/simulationApi';
 import {
   createTreeAvailabilityLayer,
@@ -50,6 +51,7 @@ let heatLayer: ImageryLayer | undefined;
 let roadLayer: ImageryLayer | undefined;
 let greenLayer: ImageryLayer | undefined;
 let populationLayer: ReturnType<typeof createPopulationLayer> | undefined;
+let shelterCandidateLayer: ReturnType<typeof createShelterCandidateLayer> | undefined;
 let treeAvailabilityLayer: ReturnType<typeof createTreeAvailabilityLayer> | undefined;
 let treesVisible = false;
 let selectedGrid: GridMapItem | null = null;
@@ -60,6 +62,7 @@ window.addEventListener(
     controller.abort();
     stopClick?.();
     populationLayer?.destroy();
+    shelterCandidateLayer?.destroy();
     treeAvailabilityLayer?.destroy();
     if (viewer && !viewer.isDestroyed()) viewer.destroy();
   },
@@ -71,6 +74,7 @@ function connectGridClick(C: CesiumRuntime, mapViewer: Viewer, data: GridMapData
   const pickGrid = createGridPicker(data);
   const handler = new C.ScreenSpaceEventHandler(mapViewer.canvas);
   handler.setInputAction((event: { position: Cartesian2 }) => {
+    if (shelterCandidateLayer?.handleClick(event.position)) return;
     if (populationLayer?.handleClick(event.position)) return;
     let grid = treeAvailabilityLayer?.pickGrid(event.position);
     if (!grid) {
@@ -163,6 +167,9 @@ async function main() {
   trackMapRendering(mapViewer, controller.signal);
   populationLayer = createPopulationLayer(C, mapViewer, (selection) =>
     notify({ type: 'population-selected', selection }),
+  );
+  shelterCandidateLayer = createShelterCandidateLayer(C, mapViewer, (candidateId) =>
+    notify({ type: 'shelter-candidate-selected', candidateId }),
   );
   // 홈페이지에서 확인한 LoD3·LoD4를 공식 SDK 레이어로 함께 표시한다.
   for (const id of ['facility_build_lod3', 'facility_build']) {
@@ -328,6 +335,8 @@ async function main() {
       treeAvailabilityLayer?.setVisible(treesVisible);
     } else if (command.type === 'focus-tree-availability') {
       treeAvailabilityLayer?.focus();
+    } else if (command.type === 'shelter-candidates') {
+      shelterCandidateLayer?.update(command);
     } else if (command.type === 'population') {
       populationLayer?.update(command);
     } else if (command.type === 'focus-point') {

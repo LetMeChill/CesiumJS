@@ -379,13 +379,13 @@ body:has(.heat-dashboard) {
   min-width: 0;
 }
 
-.protection-review ol {
+.protection-review > ol {
   padding-left: 22px;
 }
-.protection-review li {
+.protection-review > ol > li {
   margin: 8px 0;
 }
-.protection-review li button {
+.protection-review > ol > li button {
   display: grid;
   gap: 5px;
   width: 100%;
@@ -398,11 +398,11 @@ body:has(.heat-dashboard) {
   font: inherit;
   cursor: pointer;
 }
-.protection-review li button span {
+.protection-review > ol > li button span {
   font-size: 13px;
   line-height: 1.6;
 }
-.protection-review li button:focus-visible {
+.protection-review > ol > li button:focus-visible {
   outline: 3px solid #007d73;
   outline-offset: 2px;
 }
@@ -425,10 +425,9 @@ body:has(.heat-dashboard) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.protection-review li button strong {
+.protection-review > ol > li button strong {
   font-size: 15px;
 }
-
 
 .population-detail .detail-list dt {
   color: #111;
