@@ -72,7 +72,6 @@ export default function VworldMap() {
     [],
   );
   const [count, setCount] = useState<number | null>(null);
-  const [missing, setMissing] = useState<number | null>(null);
   const [heatmapReady, setHeatmapReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -155,7 +154,6 @@ export default function VworldMap() {
         setDataset(event.dataset);
         setColorStops(event.colorStops);
         setCount(event.count);
-        setMissing(event.missing);
         setHeatmapReady(true);
         setLoading(false);
         setError(null);
@@ -261,7 +259,7 @@ export default function VworldMap() {
     : '불러오는 중';
   return (
     <section
-      className={`heat-dashboard ${(mode === 'heat' ? spatialPreview || (selected && detailOpen) : populationSelection && populationDetailOpen && population.data) ? '' : 'detail-collapsed'}`}
+      className={`heat-dashboard ${mode === 'population' ? 'population-mode' : ''} ${(mode === 'heat' ? spatialPreview || (selected && detailOpen) : populationSelection && populationDetailOpen && population.data) ? '' : 'detail-collapsed'}`}
       aria-label="미추홀구 열환경 디지털트윈"
     >
       <header className="dashboard-header">
@@ -348,10 +346,6 @@ export default function VworldMap() {
                   전체 온도
                 </label>
               </fieldset>
-              <p className="muted">
-                같은 관측일의 미추홀구 안에서 상대적으로 낮은 곳은 파랑, 높은 곳은 빨강입니다.
-                위험등급이 아닙니다.
-              </p>
               <label className="range-label" htmlFor="heat-opacity">
                 전체 온도 불투명도 <b>{opacity}%</b>
               </label>
@@ -406,11 +400,7 @@ export default function VworldMap() {
                 장소 이름 표시
               </label>
               {surfaceWarning && <p role="alert">{surfaceWarning}</p>}
-              <p className="muted">
-                온도 표시 중에는 녹지 분류 색을 숨깁니다. 녹지 참고 보기의 녹색은 토지피복도의
-                산림·초지 분류입니다. 개별 나무 위치·높이를 뜻하지 않습니다. 브이월드가 제공하는
-                외관 포함 3D 건물입니다. 건물 색상은 온도를 뜻하지 않습니다.
-              </p>
+              <p className="muted">브이월드가 제공하는 외관 포함 3D 건물입니다.</p>
             </div>
             <div className="control-section tree-availability-controls">
               <h3>정책 적용 위치</h3>
@@ -536,15 +526,6 @@ export default function VworldMap() {
                 <span key={i}>{n.toFixed(1)}</span>
               ))}
             </div>
-            <small>
-              낮음 ← 같은 관측일의 지역 내 비교 → 높음
-              <br />
-              5·20·40·60·80·95백분위 기준 · 양끝 초과는 끝 색상
-              <br />
-              도로 색은 해당 격자의 온도이며 도로별 실측값이 아닙니다.
-              <br />
-              <i /> 관측값 없음 · {missing ?? '—'}개
-            </small>
           </div>
         )}
         {mode === 'population' && (
@@ -593,8 +574,8 @@ export default function VworldMap() {
                 : '지도에서 바닥을 클릭해 격자를 선택하세요.'}
             </p>
           </div>
-          <h3>격자 정보</h3>
-          <dl className="detail-list">
+          <h3 className="grid-info-heading">격자 정보</h3>
+          <dl className="detail-list grid-info-list">
             <dt>격자 ID</dt>
             <dd>{selected?.gridId ?? '선택 전'}</dd>
             <dt>면적</dt>

@@ -544,7 +544,7 @@
   }
 }
 .heat-dashboard.detail-collapsed {
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr);
 }
 .dashboard-detail .detail-actions {
   display: flex;
@@ -788,5 +788,34 @@
   }
   .policy-metric.policy-range-metric > strong {
     font-size: 30px;
+  }
+}
+
+/* Preserve the model-input table hierarchy while making its values easier to read. */
+.policy-workspace .policy-feature-table > h3 {
+  font-size: 21px;
+}
+.policy-workspace .policy-feature-table table {
+  font-size: 16px;
+}
+.policy-workspace .policy-feature-table thead th {
+  font-size: 14px;
+}
+.policy-workspace .policy-feature-table > p {
+  font-size: 13px;
+}
+.policy-workspace .policy-feature-table .policy-feature-delta {
+  color: #b42318;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .policy-workspace .policy-feature-table > h3 {
+    font-size: 19px;
+  }
+  .policy-workspace .policy-feature-table table {
+    font-size: 14px;
+  }
+  .policy-workspace .policy-feature-table thead th {
+    font-size: 12px;
   }
 }
