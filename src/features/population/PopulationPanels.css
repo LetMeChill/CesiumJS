@@ -19,7 +19,7 @@
   color: #234c39;
 }
 .population-controls {
-  font-size: 13px;
+  font-size: 14px;
 }
 .population-controls .control-section {
   padding: 20px 0;
@@ -55,7 +55,7 @@
 }
 .population-label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: #455c50;
   margin: 13px 0 8px;
@@ -70,10 +70,10 @@
   border-radius: 6px;
   color: #263f31;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
 }
 .population-note {
-  font-size: 11px;
+  font-size: 13px;
   color: #5f7166;
   line-height: 1.8;
   margin: 12px 0;
@@ -84,7 +84,7 @@
   margin: 12px 0;
 }
 .population-fieldset legend {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   margin: 0 0 7px;
 }
@@ -93,7 +93,7 @@
   align-items: center;
   gap: 7px;
   padding: 7px 0;
-  font-size: 12px;
+  font-size: 14px;
 }
 .population-fieldset input,
 .population-controls input[type='checkbox'] {
@@ -116,11 +116,11 @@
 }
 .population-controls .check-row {
   gap: 7px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .population-controls .check-row b {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 14px;
 }
 .population-dong-list > button {
   width: 100%;
@@ -133,7 +133,7 @@
   background: white;
   color: #2d3f34;
   text-align: left;
-  font: 500 12px var(--app-font-family);
+  font: 500 14px var(--app-font-family);
   cursor: pointer;
 }
 .population-dong-list > button[aria-pressed='true'] {
@@ -216,23 +216,23 @@
   margin: 20px 0;
 }
 .population-facility-card > span {
-  font-size: 11px;
+  font-size: 13px;
   color: #5c6e62;
 }
 .population-facility-card h3 {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
   margin: 8px 0;
 }
 .population-facility-card p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   color: #4f6357;
 }
 .population-facility-card dl {
   display: grid;
-  grid-template-columns: 65px 1fr;
-  font-size: 11px;
+  grid-template-columns: 72px minmax(0, 1fr);
+  font-size: 14px;
   line-height: 1.8;
   gap: 9px;
   margin: 15px 0;
@@ -244,7 +244,6 @@
 .population-facility-card dt {
   color: #5b6c61;
 }
-.population-facility-card > small,
 .population-nearby > small {
   display: block;
   font-size: 11px;
@@ -287,7 +286,7 @@
   color: #293e30;
   text-align: left;
   align-items: flex-start;
-  font: 600 12px var(--app-font-family);
+  font: 600 15px var(--app-font-family);
   line-height: 1.7;
   cursor: pointer;
 }
@@ -296,7 +295,7 @@
 }
 .population-facility-list > button small {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 400;
   color: #67786b;
   margin-top: 3px;
@@ -378,4 +377,64 @@ body:has(.heat-dashboard) {
 }
 .dashboard-header > div:nth-child(2) {
   min-width: 0;
+}
+
+.protection-review ol {
+  padding-left: 22px;
+}
+.protection-review li {
+  margin: 8px 0;
+}
+.protection-review li button {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #d1dcd4;
+  border-radius: 7px;
+  background: white;
+  color: #294238;
+  font: inherit;
+  cursor: pointer;
+}
+.protection-review li button span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.protection-review li button:focus-visible {
+  outline: 3px solid #007d73;
+  outline-offset: 2px;
+}
+.protection-review .policy-evidence-panel {
+  padding: 10px;
+  font-size: 11px;
+}
+
+/* Give population lists more room without changing the heat-analysis layout. */
+.population-mode .dashboard-sidebar,
+.population-mode .population-detail {
+  min-width: 0;
+}
+.population-detail .detail-list {
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 1fr);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.population-facility-list > button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.protection-review li button strong {
+  font-size: 15px;
+}
+
+
+.population-detail .detail-list dt {
+  color: #111;
+  font-weight: 700;
+}
+.population-facility-list > h3 {
+  font-size: 16px;
+  line-height: 1.5;
 }

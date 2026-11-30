@@ -1,0 +1,32 @@
+.policy-evidence-panel {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid #d1dcd4;
+  border-radius: 8px;
+  background: white;
+  color: #294238;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.policy-evidence-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.policy-evidence-panel p {
+  margin: 8px 0 !important;
+}
+.policy-evidence-panel ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+.policy-evidence-panel li {
+  margin: 9px 0;
+}
+.policy-evidence-panel h4 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+.policy-evidence-panel a {
+  color: #155c73;
+  text-underline-offset: 3px;
+}

@@ -1,3 +1,4 @@
+import PolicyEvidencePanel from '../../policy/PolicyEvidencePanel';
 import { useEffect, useRef, useState } from 'react';
 import type { DatasetSummary } from '../../dataset/api/datasetApi';
 import type { MapSnapshot } from '../../map/vworldProtocol';
@@ -408,6 +409,7 @@ export default function PolicyWorkspace({
                 <small>자료상 26개 격자만 지원하며 실제 식재 위치를 확정한 것은 아닙니다.</small>
               </button>
             </div>
+            <PolicyEvidencePanel policy={policy} />
             <p className="policy-footnote">
               옥상 면적이 있어도 관측 품질에 따라 결과가 보류될 수 있습니다. 적용 가능 여부와 예측
               가능 여부는 구분합니다.
@@ -600,7 +602,9 @@ export default function PolicyWorkspace({
                               <th>{label}</th>
                               <td>{number(index?.before, 3)}</td>
                               <td>{number(index?.after, 3)}</td>
-                              <td>{signed(index ? index.after - index.before : null, 3)}</td>
+                              <td className={index ? 'policy-feature-delta' : undefined}>
+                                {signed(index ? index.after - index.before : null, 3)}
+                              </td>
                             </tr>
                           ))}
                         </tbody>
