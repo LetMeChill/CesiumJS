@@ -53,11 +53,7 @@ export default function GridSpatialDetails({
   const emptyLabel = values ? '자료 없음' : '—';
   return (
     <section className="grid-spatial-details" aria-label="선택 격자의 공간 특성">
-      <div className="spatial-section-heading">
-        <h3>선택 격자의 공간 특성</h3>
-        {preview && <span className="spatial-preview-badge">예시 값</span>}
-      </div>
-      <p className="spatial-context">클릭한 지점이 속한 30m × 30m 격자 전체의 값입니다.</p>
+      {preview && <span className="spatial-preview-badge">예시 값</span>}
       {!values && !error && (
         <p className="spatial-status" role="status">
           {loading
@@ -108,7 +104,6 @@ export default function GridSpatialDetails({
             </div>
           </>
         )}
-        <p>위성 영상에서 계산한 식생 반응 지수로, 녹지 면적 비율과 다릅니다.</p>
       </section>
       <section className="spatial-metric" aria-labelledby="building-ratio-heading">
         <div className="spatial-value-row">
@@ -136,7 +131,6 @@ export default function GridSpatialDetails({
             <div className="spatial-fill" style={{ width: `${building * 100}%` }} />
           </div>
         )}
-        <p>격자 면적 중 건물 바닥면적이 차지하는 비율입니다.</p>
       </section>
       <section className="spatial-metric" aria-labelledby="landcover-heading">
         <div className="spatial-value-row">
@@ -153,7 +147,6 @@ export default function GridSpatialDetails({
         ) : (
           <p className="spatial-placeholder">산림·초지 · 도로 · 수역 · 불투수 피복 —</p>
         )}
-        <p>도로와 불투수 피복 등은 중복될 수 있어 합계가 100%는 아닙니다.</p>
       </section>
     </section>
   );
