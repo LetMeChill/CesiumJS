@@ -262,7 +262,8 @@ export default function VworldMap() {
     if (heatmapReady)
       send({
         type: 'shelter-candidates',
-        visible: mode === 'population' && reviewType === 'heat_shelter' && candidateVisible,
+        visible:
+          mode === 'population' && reviewType === 'heat_shelter' && shelters && candidateVisible,
         candidates: shelterPriorities.data?.candidates ?? [],
         selected: shelterPriorities.selected,
         focusedId: focusedCandidate?.candidateId ?? null,
@@ -272,6 +273,7 @@ export default function VworldMap() {
     mode,
     reviewType,
     candidateVisible,
+    shelters,
     shelterPriorities.data,
     shelterPriorities.selected,
     focusedCandidate,
@@ -316,7 +318,8 @@ export default function VworldMap() {
   useEffect(() => {
     candidateFocusHandler.current = (id) => {
       const candidate = candidateItems.find((c) => c.candidateId === id);
-      if (candidate && reviewType === 'heat_shelter' && candidateVisible) focusCandidate(candidate);
+      if (candidate && reviewType === 'heat_shelter' && shelters && candidateVisible)
+        focusCandidate(candidate);
     };
   });
   const reference = dataset
@@ -392,6 +395,7 @@ export default function VworldMap() {
                     focusedId={focusedCandidate?.candidateId ?? null}
                     onFocus={focusCandidate}
                     visible={candidateVisible}
+                    mapEnabled={shelters}
                     setVisible={setCandidateVisible}
                   />
                 </ProtectionReviewPanel>

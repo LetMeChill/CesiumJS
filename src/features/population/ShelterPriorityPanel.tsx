@@ -36,12 +36,14 @@ export default function ShelterPriorityPanel({
   focusedId,
   onFocus,
   visible,
+  mapEnabled,
   setVisible,
 }: {
   state: ShelterPriorityState;
   focusedId: string | null;
   onFocus: (candidate: ShelterCandidate) => void;
   visible: boolean;
+  mapEnabled: boolean;
   setVisible: (visible: boolean) => void;
 }) {
   return (
@@ -51,9 +53,17 @@ export default function ShelterPriorityPanel({
         도보 600m 내 신규 수혜에 온도 구간·고령 인구 가중치를 반영한 순서입니다.
       </p>
       <label className="check-row">
-        <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} />
+        <input
+          type="checkbox"
+          checked={mapEnabled && visible}
+          disabled={!mapEnabled}
+          onChange={(e) => setVisible(e.target.checked)}
+        />
         후보 위치 표시
       </label>
+      {!mapEnabled && (
+        <p className="population-note">무더위쉼터 표시를 켜면 후보 위치도 표시할 수 있습니다.</p>
+      )}
       <p className="shelter-marker-key">
         <i /> 추천 후보 <i className="selected" /> 선택한 후보
       </p>
