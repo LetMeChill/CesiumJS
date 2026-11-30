@@ -1,8 +1,8 @@
 .heat-dashboard {
   height: 100%;
   display: grid;
-  --dashboard-sidebar-width: clamp(280px, calc(22vw - 20px), 320px);
-  --dashboard-detail-width: clamp(300px, calc(23vw - 20px), 340px);
+  --dashboard-sidebar-width: clamp(250px, calc(22vw - 50px), 290px);
+  --dashboard-detail-width: clamp(270px, calc(23vw - 50px), 310px);
   grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr) var(--dashboard-detail-width);
   grid-template-rows: 64px minmax(0, 1fr);
   color: #243848;
