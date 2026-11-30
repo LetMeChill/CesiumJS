@@ -8,7 +8,8 @@ const port = 5195;
 const entry = `import React from 'react';
 import {createRoot} from 'react-dom/client';
 import PolicyWorkspace from '/src/features/simulation/components/PolicyWorkspace.tsx';
-import '/src/styles/typography.css';
+import '/src/index.css';
+import '/src/App.css';
 const root=createRoot(document.getElementById('root'));
 window.showPolicy=()=>root.render(React.createElement(React.StrictMode,null,React.createElement(PolicyWorkspace,{
 dataset:{datasetId:1,code:'mch30_platform_fixed_v2',referenceTime:'2026-06-16T02:10:00Z',gridVersion:{code:'mch30_v1'},region:{name:'인천광역시 미추홀구'}},

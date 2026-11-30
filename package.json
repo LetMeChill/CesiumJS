@@ -17,7 +17,8 @@
     "test:analysis": "node scripts/test-grid-analysis.mjs",
     "test:ranges": "node scripts/test-simulation-ranges.mjs",
     "test:trees": "node scripts/test-tree-availability.mjs",
-    "test:policies": "node scripts/test-policy-review.mjs"
+    "test:policies": "node scripts/test-policy-review.mjs",
+    "test:shelters": "node scripts/test-shelter-priorities.mjs"
   },
   "dependencies": {
     "cesium": "^1.146.0",
