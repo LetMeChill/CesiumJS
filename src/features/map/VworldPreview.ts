@@ -52,6 +52,7 @@ let roadLayer: ImageryLayer | undefined;
 let greenLayer: ImageryLayer | undefined;
 let populationLayer: ReturnType<typeof createPopulationLayer> | undefined;
 let shelterCandidateLayer: ReturnType<typeof createShelterCandidateLayer> | undefined;
+let shadeCandidateLayer: ReturnType<typeof createShelterCandidateLayer> | undefined;
 let treeAvailabilityLayer: ReturnType<typeof createTreeAvailabilityLayer> | undefined;
 let treesVisible = false;
 let selectedGrid: GridMapItem | null = null;
@@ -63,6 +64,7 @@ window.addEventListener(
     stopClick?.();
     populationLayer?.destroy();
     shelterCandidateLayer?.destroy();
+    shadeCandidateLayer?.destroy();
     treeAvailabilityLayer?.destroy();
     if (viewer && !viewer.isDestroyed()) viewer.destroy();
   },
@@ -75,6 +77,7 @@ function connectGridClick(C: CesiumRuntime, mapViewer: Viewer, data: GridMapData
   const handler = new C.ScreenSpaceEventHandler(mapViewer.canvas);
   handler.setInputAction((event: { position: Cartesian2 }) => {
     if (shelterCandidateLayer?.handleClick(event.position)) return;
+    if (shadeCandidateLayer?.handleClick(event.position)) return;
     if (populationLayer?.handleClick(event.position)) return;
     let grid = treeAvailabilityLayer?.pickGrid(event.position);
     if (!grid) {
@@ -170,6 +173,12 @@ async function main() {
   );
   shelterCandidateLayer = createShelterCandidateLayer(C, mapViewer, (candidateId) =>
     notify({ type: 'shelter-candidate-selected', candidateId }),
+  );
+  shadeCandidateLayer = createShelterCandidateLayer(
+    C,
+    mapViewer,
+    (candidateId) => notify({ type: 'shade-candidate-selected', candidateId }),
+    'shade',
   );
   // 홈페이지에서 확인한 LoD3·LoD4를 공식 SDK 레이어로 함께 표시한다.
   for (const id of ['facility_build_lod3', 'facility_build']) {
@@ -337,6 +346,8 @@ async function main() {
       treeAvailabilityLayer?.focus();
     } else if (command.type === 'shelter-candidates') {
       shelterCandidateLayer?.update(command);
+    } else if (command.type === 'shade-candidates') {
+      shadeCandidateLayer?.update(command);
     } else if (command.type === 'population') {
       populationLayer?.update(command);
     } else if (command.type === 'focus-point') {
