@@ -1,0 +1,721 @@
+{
+  "initial": {
+    "code": "COMMON200",
+    "message": "성공입니다.",
+    "result": {
+      "version": "michuhol-shade-20260616-v1",
+      "observationDate": "2026-06-16",
+      "scoringVersion": "shade-score-v1",
+      "candidates": [
+        {
+          "crossingId": "cross-126674442-37448393",
+          "priorityScore": 75,
+          "sides": [
+            {
+              "candidateId": "shade-0678",
+              "gridId": "mch30_v1_c3989_r4061",
+              "road": "인하로",
+              "dong": "주안7동",
+              "direction": "북",
+              "longitude": 126.67440225507704,
+              "latitude": 37.44847612983876,
+              "stopName": "주안파크자이더플래티넘아파트",
+              "stopNumber": "37204",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 1163.17,
+                "localMedianLstC": 42.76217066000004,
+                "residents65Plus150m": 306.5461203157902,
+                "nearestShadeDistanceM": 200.13705444911994
+              },
+              "scores": {
+                "pedestrianDemand": 30,
+                "heatExposure": 10,
+                "olderResidents": 15,
+                "shadeDistance": 20
+              },
+              "priorityScore": 75
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126670520-37451987",
+          "priorityScore": 69,
+          "sides": [
+            {
+              "candidateId": "shade-0627",
+              "gridId": "mch30_v1_c3978_r4047",
+              "road": "인주대로",
+              "dong": "주안2동",
+              "direction": "북",
+              "longitude": 126.67050445835939,
+              "latitude": 37.45213945143794,
+              "stopName": "석락아파트",
+              "stopNumber": "37241",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 726.6,
+                "localMedianLstC": 42.686974220000025,
+                "residents65Plus150m": 330.24074414372444,
+                "nearestShadeDistanceM": 211.34966152129013
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 15,
+                "shadeDistance": 20
+              },
+              "priorityScore": 69
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126659751-37450368",
+          "priorityScore": 65,
+          "sides": [
+            {
+              "candidateId": "shade-0398",
+              "gridId": "mch30_v1_c3946_r4053",
+              "road": "인하로",
+              "dong": "용현1·4동",
+              "direction": "북",
+              "longitude": 126.65973336270322,
+              "latitude": 37.4504595053148,
+              "stopName": "정석항공과학고",
+              "stopNumber": "37170",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 1320.77,
+                "localMedianLstC": 42.307574000000045,
+                "residents65Plus150m": 260.17357385903597,
+                "nearestShadeDistanceM": 251.6913721829388
+              },
+              "scores": {
+                "pedestrianDemand": 30,
+                "heatExposure": 5,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 65
+            },
+            {
+              "candidateId": "shade-0399",
+              "gridId": "mch30_v1_c3946_r4053",
+              "road": "인하로",
+              "dong": "용현1·4동",
+              "direction": "남",
+              "longitude": 126.6597621273886,
+              "latitude": 37.450288032477445,
+              "stopName": "정석항공과학고",
+              "stopNumber": "37170",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 1320.77,
+                "localMedianLstC": 42.307574000000045,
+                "residents65Plus150m": 254.62149228155613,
+                "nearestShadeDistanceM": 260.0562720297312
+              },
+              "scores": {
+                "pedestrianDemand": 30,
+                "heatExposure": 5,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 65
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126679889-37453869",
+          "priorityScore": 64,
+          "sides": [
+            {
+              "candidateId": "shade-0760",
+              "gridId": "mch30_v1_c4006_r4042",
+              "road": "미추홀대로",
+              "dong": "주안2동",
+              "direction": "남서",
+              "longitude": 126.67978190405344,
+              "latitude": 37.45382202502143,
+              "stopName": "남인천새마을금고중앙지점",
+              "stopNumber": "37300",
+              "reviewStatus": "AERIAL_REVIEWED",
+              "measurements": {
+                "dailyStopTrips": 863.3,
+                "localMedianLstC": 42.59810570000002,
+                "residents65Plus150m": 238.32997731119394,
+                "nearestShadeDistanceM": 217.06173123012357
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 64
+            },
+            {
+              "candidateId": "shade-0769",
+              "gridId": "mch30_v1_c4006_r4042",
+              "road": "미추홀대로",
+              "dong": "주안4동",
+              "direction": "동",
+              "longitude": 126.68000037235477,
+              "latitude": 37.45389924869694,
+              "stopName": "남인천새마을금고중앙지점",
+              "stopNumber": "37300",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 863.3,
+                "localMedianLstC": 42.59810570000002,
+                "residents65Plus150m": 228.4548191204667,
+                "nearestShadeDistanceM": 224.10726507383606
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 64
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126679927-37454844",
+          "priorityScore": 64,
+          "sides": [
+            {
+              "candidateId": "shade-0775",
+              "gridId": "mch30_v1_c4007_r4038",
+              "road": "미추홀대로",
+              "dong": "주안4동",
+              "direction": "동",
+              "longitude": 126.6800362840516,
+              "latitude": 37.4548602302425,
+              "stopName": "남인천새마을금고중앙지점",
+              "stopNumber": "37300",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 863.3,
+                "localMedianLstC": 42.59126966000002,
+                "residents65Plus150m": 209.7436331436038,
+                "nearestShadeDistanceM": 228.51432067555422
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 64
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126642682-37463080",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0102",
+              "gridId": "mch30_v1_c3897_r4005",
+              "road": "샛골로",
+              "dong": "숭의1·3동",
+              "direction": "남서",
+              "longitude": 126.64263999588795,
+              "latitude": 37.46304735358456,
+              "stopName": "인천축구전용경기장",
+              "stopNumber": "37286",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 166.2,
+                "localMedianLstC": 44.09178043999998,
+                "residents65Plus150m": 402.05102913081646,
+                "nearestShadeDistanceM": 106.79565405191197
+              },
+              "scores": {
+                "pedestrianDemand": 6,
+                "heatExposure": 25,
+                "olderResidents": 20,
+                "shadeDistance": 12
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126642595-37461990",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0103",
+              "gridId": "mch30_v1_c3897_r4009",
+              "road": "석정로",
+              "dong": "숭의1·3동",
+              "direction": "동",
+              "longitude": 126.64270090252379,
+              "latitude": 37.462008697608375,
+              "stopName": "숭의로터리",
+              "stopNumber": "37266",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 751.73,
+                "localMedianLstC": 43.12448078,
+                "residents65Plus150m": 441.19787135720253,
+                "nearestShadeDistanceM": 53.05697488568457
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 15,
+                "olderResidents": 20,
+                "shadeDistance": 4
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126642806-37461938",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0106",
+              "gridId": "mch30_v1_c3898_r4009",
+              "road": "석정로",
+              "dong": "숭의2동",
+              "direction": "동",
+              "longitude": 126.64298687517325,
+              "latitude": 37.46190792336258,
+              "stopName": "숭의로터리",
+              "stopNumber": "37266",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 751.73,
+                "localMedianLstC": 43.12448078,
+                "residents65Plus150m": 444.20046577602625,
+                "nearestShadeDistanceM": 47.00958437802713
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 15,
+                "olderResidents": 20,
+                "shadeDistance": 4
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126643349-37461904",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0112",
+              "gridId": "mch30_v1_c3899_r4009",
+              "road": "독배로",
+              "dong": "숭의2동",
+              "direction": "북동",
+              "longitude": 126.64341296680483,
+              "latitude": 37.46198213759897,
+              "stopName": "숭의로터리",
+              "stopNumber": "37266",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 751.73,
+                "localMedianLstC": 43.02194018,
+                "residents65Plus150m": 474.93548932671547,
+                "nearestShadeDistanceM": 68.68664597176684
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 15,
+                "olderResidents": 20,
+                "shadeDistance": 4
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126661869-37466094",
+          "priorityScore": 60,
+          "sides": [
+            {
+              "candidateId": "shade-0448",
+              "gridId": "mch30_v1_c3954_r3995",
+              "road": "경인로",
+              "dong": "도화1동",
+              "direction": "북",
+              "longitude": 126.66187108954898,
+              "latitude": 37.466218083073024,
+              "stopName": "수봉공원.인천수봉문화회관입구",
+              "stopNumber": "37369",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 741.77,
+                "localMedianLstC": 42.20161538000002,
+                "residents65Plus150m": 335.72019719332457,
+                "nearestShadeDistanceM": 159.03493674796317
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 5,
+                "olderResidents": 15,
+                "shadeDistance": 16
+              },
+              "priorityScore": 60
+            }
+          ]
+        }
+      ]
+    },
+    "success": true
+  },
+  "after": {
+    "code": "COMMON200",
+    "message": "성공입니다.",
+    "result": {
+      "version": "michuhol-shade-20260616-v1",
+      "observationDate": "2026-06-16",
+      "scoringVersion": "shade-score-v1",
+      "candidates": [
+        {
+          "crossingId": "cross-126674442-37448393",
+          "priorityScore": 75,
+          "sides": [
+            {
+              "candidateId": "shade-0678",
+              "gridId": "mch30_v1_c3989_r4061",
+              "road": "인하로",
+              "dong": "주안7동",
+              "direction": "북",
+              "longitude": 126.67440225507704,
+              "latitude": 37.44847612983876,
+              "stopName": "주안파크자이더플래티넘아파트",
+              "stopNumber": "37204",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 1163.17,
+                "localMedianLstC": 42.76217066000004,
+                "residents65Plus150m": 306.5461203157902,
+                "nearestShadeDistanceM": 200.13705444911994
+              },
+              "scores": {
+                "pedestrianDemand": 30,
+                "heatExposure": 10,
+                "olderResidents": 15,
+                "shadeDistance": 20
+              },
+              "priorityScore": 75
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126670520-37451987",
+          "priorityScore": 69,
+          "sides": [
+            {
+              "candidateId": "shade-0627",
+              "gridId": "mch30_v1_c3978_r4047",
+              "road": "인주대로",
+              "dong": "주안2동",
+              "direction": "북",
+              "longitude": 126.67050445835939,
+              "latitude": 37.45213945143794,
+              "stopName": "석락아파트",
+              "stopNumber": "37241",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 726.6,
+                "localMedianLstC": 42.686974220000025,
+                "residents65Plus150m": 330.24074414372444,
+                "nearestShadeDistanceM": 211.34966152129013
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 15,
+                "shadeDistance": 20
+              },
+              "priorityScore": 69
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126679889-37453869",
+          "priorityScore": 64,
+          "sides": [
+            {
+              "candidateId": "shade-0760",
+              "gridId": "mch30_v1_c4006_r4042",
+              "road": "미추홀대로",
+              "dong": "주안2동",
+              "direction": "남서",
+              "longitude": 126.67978190405344,
+              "latitude": 37.45382202502143,
+              "stopName": "남인천새마을금고중앙지점",
+              "stopNumber": "37300",
+              "reviewStatus": "AERIAL_REVIEWED",
+              "measurements": {
+                "dailyStopTrips": 863.3,
+                "localMedianLstC": 42.59810570000002,
+                "residents65Plus150m": 238.32997731119394,
+                "nearestShadeDistanceM": 217.06173123012357
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 64
+            },
+            {
+              "candidateId": "shade-0769",
+              "gridId": "mch30_v1_c4006_r4042",
+              "road": "미추홀대로",
+              "dong": "주안4동",
+              "direction": "동",
+              "longitude": 126.68000037235477,
+              "latitude": 37.45389924869694,
+              "stopName": "남인천새마을금고중앙지점",
+              "stopNumber": "37300",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 863.3,
+                "localMedianLstC": 42.59810570000002,
+                "residents65Plus150m": 228.4548191204667,
+                "nearestShadeDistanceM": 224.10726507383606
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 64
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126679927-37454844",
+          "priorityScore": 64,
+          "sides": [
+            {
+              "candidateId": "shade-0775",
+              "gridId": "mch30_v1_c4007_r4038",
+              "road": "미추홀대로",
+              "dong": "주안4동",
+              "direction": "동",
+              "longitude": 126.6800362840516,
+              "latitude": 37.4548602302425,
+              "stopName": "남인천새마을금고중앙지점",
+              "stopNumber": "37300",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 863.3,
+                "localMedianLstC": 42.59126966000002,
+                "residents65Plus150m": 209.7436331436038,
+                "nearestShadeDistanceM": 228.51432067555422
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 10,
+                "olderResidents": 10,
+                "shadeDistance": 20
+              },
+              "priorityScore": 64
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126642682-37463080",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0102",
+              "gridId": "mch30_v1_c3897_r4005",
+              "road": "샛골로",
+              "dong": "숭의1·3동",
+              "direction": "남서",
+              "longitude": 126.64263999588795,
+              "latitude": 37.46304735358456,
+              "stopName": "인천축구전용경기장",
+              "stopNumber": "37286",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 166.2,
+                "localMedianLstC": 44.09178043999998,
+                "residents65Plus150m": 402.05102913081646,
+                "nearestShadeDistanceM": 106.79565405191197
+              },
+              "scores": {
+                "pedestrianDemand": 6,
+                "heatExposure": 25,
+                "olderResidents": 20,
+                "shadeDistance": 12
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126642595-37461990",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0103",
+              "gridId": "mch30_v1_c3897_r4009",
+              "road": "석정로",
+              "dong": "숭의1·3동",
+              "direction": "동",
+              "longitude": 126.64270090252379,
+              "latitude": 37.462008697608375,
+              "stopName": "숭의로터리",
+              "stopNumber": "37266",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 751.73,
+                "localMedianLstC": 43.12448078,
+                "residents65Plus150m": 441.19787135720253,
+                "nearestShadeDistanceM": 53.05697488568457
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 15,
+                "olderResidents": 20,
+                "shadeDistance": 4
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126642806-37461938",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0106",
+              "gridId": "mch30_v1_c3898_r4009",
+              "road": "석정로",
+              "dong": "숭의2동",
+              "direction": "동",
+              "longitude": 126.64298687517325,
+              "latitude": 37.46190792336258,
+              "stopName": "숭의로터리",
+              "stopNumber": "37266",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 751.73,
+                "localMedianLstC": 43.12448078,
+                "residents65Plus150m": 444.20046577602625,
+                "nearestShadeDistanceM": 47.00958437802713
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 15,
+                "olderResidents": 20,
+                "shadeDistance": 4
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126643349-37461904",
+          "priorityScore": 63,
+          "sides": [
+            {
+              "candidateId": "shade-0112",
+              "gridId": "mch30_v1_c3899_r4009",
+              "road": "독배로",
+              "dong": "숭의2동",
+              "direction": "북동",
+              "longitude": 126.64341296680483,
+              "latitude": 37.46198213759897,
+              "stopName": "숭의로터리",
+              "stopNumber": "37266",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 751.73,
+                "localMedianLstC": 43.02194018,
+                "residents65Plus150m": 474.93548932671547,
+                "nearestShadeDistanceM": 68.68664597176684
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 15,
+                "olderResidents": 20,
+                "shadeDistance": 4
+              },
+              "priorityScore": 63
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126661869-37466094",
+          "priorityScore": 60,
+          "sides": [
+            {
+              "candidateId": "shade-0448",
+              "gridId": "mch30_v1_c3954_r3995",
+              "road": "경인로",
+              "dong": "도화1동",
+              "direction": "북",
+              "longitude": 126.66187108954898,
+              "latitude": 37.466218083073024,
+              "stopName": "수봉공원.인천수봉문화회관입구",
+              "stopNumber": "37369",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 741.77,
+                "localMedianLstC": 42.20161538000002,
+                "residents65Plus150m": 335.72019719332457,
+                "nearestShadeDistanceM": 159.03493674796317
+              },
+              "scores": {
+                "pedestrianDemand": 24,
+                "heatExposure": 5,
+                "olderResidents": 15,
+                "shadeDistance": 16
+              },
+              "priorityScore": 60
+            }
+          ]
+        },
+        {
+          "crossingId": "cross-126669897-37455381",
+          "priorityScore": 60,
+          "sides": [
+            {
+              "candidateId": "shade-0606",
+              "gridId": "mch30_v1_c3977_r4035",
+              "road": "한나루로",
+              "dong": "주안2동",
+              "direction": "북서",
+              "longitude": 126.66982134410061,
+              "latitude": 37.45546076645269,
+              "stopName": "인천기계공고",
+              "stopNumber": "37281",
+              "reviewStatus": "CANDIDATE",
+              "measurements": {
+                "dailyStopTrips": 526.53,
+                "localMedianLstC": 43.54831525999998,
+                "residents65Plus150m": 233.21191369742155,
+                "nearestShadeDistanceM": 124.45285802702257
+              },
+              "scores": {
+                "pedestrianDemand": 18,
+                "heatExposure": 20,
+                "olderResidents": 10,
+                "shadeDistance": 12
+              },
+              "priorityScore": 60
+            }
+          ]
+        }
+      ]
+    },
+    "success": true
+  }
+}
