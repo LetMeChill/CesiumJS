@@ -300,7 +300,7 @@ try {
   );
   await panel.getByLabel('후보 위치 표시').check();
   await page.getByLabel('검토할 정책').selectOption('shade');
-  await page.getByRole('heading', { name: '그늘막 확충 참고 지역' }).waitFor();
+  await page.getByRole('heading', { name: '그늘막 추가 후보 추천' }).waitFor();
   assert.equal(await panel.count(), 0);
   await frame.waitForFunction(
     () => window.commands.filter((c) => c.type === 'shelter-candidates').at(-1)?.visible === false,

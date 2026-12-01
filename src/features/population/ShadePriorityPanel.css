@@ -1,0 +1,51 @@
+.shade-side {
+  margin-top: 14px;
+  padding: 10px 0 2px;
+  border-top: 1px solid #e1e8e4;
+}
+.shade-side.focused {
+  box-shadow: -3px 0 #7950a1;
+  padding-left: 8px;
+}
+.shade-location {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #283b32;
+  text-align: left;
+}
+.shade-location span {
+  font-size: 13px;
+  color: #53665d;
+}
+.shade-measurements {
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 13px;
+}
+.shade-measurements dd {
+  overflow-wrap: anywhere;
+  text-align: left;
+  margin-bottom: 7px;
+}
+.shade-priorities .shelter-score-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+.shade-priorities .shelter-score-guide th,
+.shade-priorities .shelter-score-guide td {
+  border-bottom: 1px solid #dce4df;
+  padding: 6px 3px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.shade-priorities .shelter-marker-key i {
+  background: #b56b20;
+}
+.shade-priorities .shelter-marker-key i.selected {
+  background: #007d73;
+}

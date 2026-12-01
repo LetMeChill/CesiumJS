@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import type { ShelterCandidate } from './shelterPriorities';
 import { ShelterCandidateFacts } from './ShelterPriorityPanel';
 import { useState } from 'react';
+import { ShadeCandidateFacts } from './ShadePriorityPanel';
+import { shadeName, type ShadeCandidate } from './shadePriorities';
 import {
   distanceMeters,
   dongSelection,
@@ -268,6 +270,8 @@ export function PopulationDetail({
   onClose,
   candidate,
   candidateSelected = false,
+  shadeCandidate,
+  shadeCandidateSelected = false,
 }: {
   data: PopulationData;
   month: PopulationMonth;
@@ -277,6 +281,8 @@ export function PopulationDetail({
   onClose: () => void;
   candidate?: ShelterCandidate | null;
   candidateSelected?: boolean;
+  shadeCandidate?: ShadeCandidate | null;
+  shadeCandidateSelected?: boolean;
 }) {
   const dong = data.dongs.find((d) => d.properties.dongCode === selection.dongCode);
   const stats = dong?.properties.statistics[month];
@@ -294,7 +300,9 @@ export function PopulationDetail({
         <h2>
           {candidate
             ? '쉼터 후보 정보'
-            : (dong?.properties.dongName.replaceAll('·', '.') ?? '선택 지점 정보')}
+            : shadeCandidate
+              ? '그늘막 후보 정보'
+              : (dong?.properties.dongName.replaceAll('·', '.') ?? '선택 지점 정보')}
         </h2>
         <button
           type="button"
@@ -313,6 +321,21 @@ export function PopulationDetail({
           <h3>{candidate.name}</h3>
           <p className="population-note">{candidate.dong}</p>
           <ShelterCandidateFacts candidate={candidate} />
+        </section>
+      )}
+      {shadeCandidate && (
+        <section className="shelter-candidate-detail" aria-label="선택한 그늘막 후보 정보">
+          <span>
+            {shadeCandidateSelected ? '선택에 포함된 대기 지점' : '그늘막 추가 검토 후보'}
+          </span>
+          <h3>{shadeName(shadeCandidate)}</h3>
+          <p className="population-note">
+            {shadeCandidate.dong} · 정류장 {shadeCandidate.stopNumber}
+          </p>
+          <ShadeCandidateFacts candidate={shadeCandidate} />
+          <p className="population-note">
+            고령 인구는 직선 150m 내 추정치입니다. 아래 통계는 선택 지점이 속한 행정동 전체입니다.
+          </p>
         </section>
       )}
       <p className="population-note">{monthName(month)} 주민등록 인구</p>

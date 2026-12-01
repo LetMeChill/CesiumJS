@@ -1,5 +1,12 @@
 import { useShelterPriorities, type ShelterCandidate } from '../../population/shelterPriorities';
 import ShelterPriorityPanel from '../../population/ShelterPriorityPanel';
+import ShadePriorityPanel from '../../population/ShadePriorityPanel';
+import {
+  useShadePriorities,
+  shadeSides,
+  shadeName,
+  type ShadeCandidate,
+} from '../../population/shadePriorities';
 import ProtectionReviewPanel from '../../population/ProtectionReviewPanel';
 import {
   PopulationControls,
@@ -58,6 +65,14 @@ export default function VworldMap() {
     mode === 'population' && !!population.data && reviewType === 'heat_shelter',
     population.regionId,
   );
+  const shadePriorities = useShadePriorities(
+    mode === 'population' && !!population.data && reviewType === 'shade',
+    population.regionId,
+  );
+  const [shadeCandidateVisible, setShadeCandidateVisible] = useState(true);
+  const shadeItems = [...shadeSides(shadePriorities.data), ...shadePriorities.selected];
+  const focusedShadeCandidate =
+    shadeItems.find((c) => c.candidateId === focusedCandidateId) ?? null;
   const candidateItems = [
     ...(shelterPriorities.data?.candidates ?? []),
     ...shelterPriorities.selected,
@@ -175,7 +190,10 @@ export default function VworldMap() {
         setHeatmapReady(true);
         setLoading(false);
         setError(null);
-      } else if (event?.type === 'shelter-candidate-selected') {
+      } else if (
+        event?.type === 'shelter-candidate-selected' ||
+        event?.type === 'shade-candidate-selected'
+      ) {
         if (modeRef.current === 'population') candidateFocusHandler.current(event.candidateId);
       } else if (event?.type === 'surface-warning') setSurfaceWarning(event.message);
       else if (event?.type === 'population-selected') {
@@ -278,6 +296,28 @@ export default function VworldMap() {
     shelterPriorities.selected,
     focusedCandidate,
   ]);
+  useEffect(() => {
+    if (!heatmapReady) return;
+    send({
+      type: 'shade-candidates',
+      visible: mode === 'population' && reviewType === 'shade' && shade && shadeCandidateVisible,
+      candidates:
+        shadePriorities.data?.candidates.flatMap((c, index) =>
+          c.sides.map((s) => ({ ...s, name: shadeName(s), rank: index + 1 })),
+        ) ?? [],
+      selected: shadePriorities.selected.map((c) => ({ ...c, name: shadeName(c) })),
+      focusedId: focusedShadeCandidate?.candidateId ?? null,
+    });
+  }, [
+    heatmapReady,
+    mode,
+    reviewType,
+    shade,
+    shadeCandidateVisible,
+    shadePriorities.data,
+    shadePriorities.selected,
+    focusedShadeCandidate,
+  ]);
   function switchMode(next: 'heat' | 'population') {
     modeRef.current = next;
     setMode(next);
@@ -296,7 +336,7 @@ export default function VworldMap() {
         range: selection.point.source === 'dong' ? 5000 : 1200,
       });
   }
-  function focusCandidate(candidate: ShelterCandidate) {
+  function focusCandidate(candidate: ShelterCandidate | ShadeCandidate) {
     setFocusedCandidateId(candidate.candidateId);
     const dong = population.data?.dongs.find((d) =>
       inPopulationDong(candidate.longitude, candidate.latitude, d),
@@ -320,6 +360,9 @@ export default function VworldMap() {
       const candidate = candidateItems.find((c) => c.candidateId === id);
       if (candidate && reviewType === 'heat_shelter' && shelters && candidateVisible)
         focusCandidate(candidate);
+      const shadeCandidate = shadeItems.find((c) => c.candidateId === id);
+      if (shadeCandidate && reviewType === 'shade' && shade && shadeCandidateVisible)
+        focusCandidate(shadeCandidate);
     };
   });
   const reference = dataset
@@ -381,23 +424,31 @@ export default function VworldMap() {
             review={
               population.data && (
                 <ProtectionReviewPanel
-                  data={population.data}
-                  month={populationMonth}
-                  onSelect={selectPopulation}
                   type={reviewType}
                   setType={(type) => {
                     setReviewType(type);
                     setFocusedCandidateId(null);
                   }}
                 >
-                  <ShelterPriorityPanel
-                    state={shelterPriorities}
-                    focusedId={focusedCandidate?.candidateId ?? null}
-                    onFocus={focusCandidate}
-                    visible={candidateVisible}
-                    mapEnabled={shelters}
-                    setVisible={setCandidateVisible}
-                  />
+                  {reviewType === 'heat_shelter' ? (
+                    <ShelterPriorityPanel
+                      state={shelterPriorities}
+                      focusedId={focusedCandidate?.candidateId ?? null}
+                      onFocus={focusCandidate}
+                      visible={candidateVisible}
+                      mapEnabled={shelters}
+                      setVisible={setCandidateVisible}
+                    />
+                  ) : (
+                    <ShadePriorityPanel
+                      state={shadePriorities}
+                      focusedId={focusedShadeCandidate?.candidateId ?? null}
+                      onFocus={focusCandidate}
+                      visible={shadeCandidateVisible}
+                      mapEnabled={shade}
+                      setVisible={setShadeCandidateVisible}
+                    />
+                  )}
                 </ProtectionReviewPanel>
               )
             }
@@ -758,6 +809,10 @@ export default function VworldMap() {
           radius={radius}
           onSelect={selectPopulation}
           candidate={reviewType === 'heat_shelter' ? focusedCandidate : null}
+          shadeCandidate={reviewType === 'shade' ? focusedShadeCandidate : null}
+          shadeCandidateSelected={shadePriorities.selected.some(
+            (c) => c.candidateId === focusedCandidateId,
+          )}
           candidateSelected={shelterPriorities.selected.some(
             (c) => c.candidateId === focusedCandidateId,
           )}

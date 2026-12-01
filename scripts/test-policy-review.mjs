@@ -13,7 +13,7 @@ const server = await createServer({
       },
       load(id) {
         if (id === '\0policy-review-test')
-          return `import React from 'react';import {createRoot} from 'react-dom/client';import ProtectionReviewPanel from '/src/features/population/ProtectionReviewPanel.tsx';import PolicyEvidencePanel from '/src/features/policy/PolicyEvidencePanel.tsx';import '/src/styles/typography.css';import '/src/features/population/PopulationPanels.css';const root=createRoot(document.getElementById('root'));window.showReview=(data,month)=>root.render(React.createElement(ProtectionReviewPanel,{data,month,type:'shade',setType:()=>{},children:null,onSelect:s=>window.lastSelection=s}));window.showEvidence=policy=>root.render(React.createElement(PolicyEvidencePanel,{policy}));`;
+          return `import React from 'react';import {createRoot} from 'react-dom/client';import ProtectionReviewPanel from '/src/features/population/ProtectionReviewPanel.tsx';import PolicyEvidencePanel from '/src/features/policy/PolicyEvidencePanel.tsx';import '/src/styles/typography.css';import '/src/features/population/PopulationPanels.css';const root=createRoot(document.getElementById('root'));window.showReview=(data,month)=>root.render(React.createElement(ProtectionReviewPanel,{type:'shade',setType:()=>{},children:React.createElement('p',null,'그늘막 추천 패널')}));window.showEvidence=policy=>root.render(React.createElement(PolicyEvidencePanel,{policy}));`;
       },
       configureServer(dev) {
         dev.middlewares.use('/__policy-review', async (_req, res) => {
@@ -116,12 +116,7 @@ try {
   });
   await page.evaluate((data) => window.showReview(data, '202610'), check.data);
   await page.getByRole('heading', { name: '보호시설 확충 검토' }).waitFor();
-  await page.locator('.protection-review li button').first().click();
-  assert.equal(await page.evaluate(() => window.lastSelection.dongCode), 'C');
-  await page.getByLabel('검토할 정책').selectOption('shade');
-  await page.waitForFunction(
-    () => document.querySelector('.protection-review li button strong').textContent === 'C',
-  );
+  await page.getByText('그늘막 추천 패널', { exact: true }).waitFor();
   assert.equal(
     await page.locator('.protection-review').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
     true,
@@ -161,7 +156,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'PASS: zero/duplicate/missing supply, month and policy separation, zero older population, source immutability, four-policy scope, selection navigation, evidence links, narrow layout.',
+    'PASS: zero/duplicate/missing supply, month and policy separation, zero older population, source immutability, four-policy scope, recommendation panel slot, evidence links, narrow layout.',
   );
 } finally {
   await browser?.close();
