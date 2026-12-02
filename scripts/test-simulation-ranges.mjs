@@ -217,7 +217,7 @@ try {
   await waitFor();
   assert.match(await metrics.innerText(), /42.40\s*~\s*43.20/);
   assert.match(await metrics.innerText(), /−0.60\s*~\s*\+0.20/);
-  await page.getByText('−0.26℃', { exact: true }).waitFor();
+  await page.getByText('약 −0.26℃', { exact: true }).waitFor();
   await page
     .getByRole('heading', {
       name: '분석 결과, 식생 지수(NDVI) 증가와 수분 지수(NDMI) 증가가 온도 감소에 기여하여 정책 적용 후 해당 격자의 예측 지표면 온도는 약 0.40℃ 감소합니다.',
@@ -276,12 +276,20 @@ try {
     await summary.waitFor();
     const text = await summary.innerText();
     for (const piece of pieces) assert(text.includes(piece), `${scenario}: ${text}`);
+    if (scenario !== 'small-xai') {
+      const directionClass =
+        scenario === 'warming-xai' ? 'temperature-increase' : 'temperature-decrease';
+      assert.equal(
+        await summary.locator(`span.${directionClass}`).innerText(),
+        scenario === 'warming-xai' ? '약 0.40℃ 증가' : '약 0.40℃ 감소',
+      );
+    }
   }
   mode = 'range-failure';
   await open();
   await run();
   await page.getByRole('button', { name: '범위 다시 불러오기' }).waitFor();
-  await page.getByText('−0.26℃', { exact: true }).waitFor();
+  await page.getByText('약 −0.26℃', { exact: true }).waitFor();
   const count = xaiCalls;
   mode = 'normal';
   await page.getByRole('button', { name: '범위 다시 불러오기' }).click();
@@ -299,7 +307,7 @@ try {
   await page
     .getByText('현재 공간 조건으로 식생 표본의 예측 범위를 계산할 수 없습니다.', { exact: false })
     .waitFor();
-  await page.getByText('−0.26℃', { exact: true }).waitFor();
+  await page.getByText('약 −0.26℃', { exact: true }).waitFor();
   assert.equal(await metrics.getByText('범위 계산 불가', { exact: true }).count(), 2);
   mode = 'normal';
   await open();
@@ -317,7 +325,7 @@ try {
   mode = 'slow';
   await open();
   await run();
-  await page.getByText('−0.26℃', { exact: true }).waitFor();
+  await page.getByText('약 −0.26℃', { exact: true }).waitFor();
   await page.getByRole('button', { name: '다른 정책 검토', exact: true }).click();
   await page.getByRole('button', { name: '가로수 식재', exact: false }).click();
   mode = 'normal';

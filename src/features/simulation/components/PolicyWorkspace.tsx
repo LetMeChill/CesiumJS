@@ -59,10 +59,18 @@ function xaiSummary(grid: PredictionGrid) {
     return '분석 결과, 지수별 온도 기여도를 합산한 해당 격자의 예측 지표면 온도 변화는 0.01℃ 미만입니다.';
   }
   const direction = change < 0 ? '감소' : '증가';
-  const outcome = `정책 적용 후 해당 격자의 예측 지표면 온도는 약 ${number(Math.abs(change))}℃ ${direction}합니다.`;
+  const outcome = (
+    <>
+      정책 적용 후 해당 격자의 예측 지표면 온도는{' '}
+      <span className={change < 0 ? 'temperature-decrease' : 'temperature-increase'}>
+        약 {number(Math.abs(change))}℃ {direction}
+      </span>
+      합니다.
+    </>
+  );
   const explanation = grid.explanation;
   if (!explanation)
-    return `분석 결과, ${outcome} 지수별 기여도 자료가 없어 원인을 설명할 수 없습니다.`;
+    return <>분석 결과, {outcome} 지수별 기여도 자료가 없어 원인을 설명할 수 없습니다.</>;
 
   const factors = [
     { label: '식생 지수(NDVI)', ...explanation.ndvi },
@@ -77,11 +85,20 @@ function xaiSummary(grid: PredictionGrid) {
   const drivers = factors.filter((factor) => factor.contributionC * change > 0).map(describe);
   const opposing = factors.filter((factor) => factor.contributionC * change < 0).map(describe);
   if (!drivers.length)
-    return `분석 결과, ${outcome} 제공된 기여도만으로 주된 요인을 특정하기 어렵습니다.`;
+    return <>분석 결과, {outcome} 제공된 기여도만으로 주된 요인을 특정하기 어렵습니다.</>;
   if (opposing.length) {
-    return `분석 결과, ${drivers.join('와 ')}가 온도 ${direction}에 기여했으며, ${opposing.join('와 ')}의 반대 기여를 반영한 ${outcome}`;
+    return (
+      <>
+        분석 결과, {drivers.join('와 ')}가 온도 {direction}에 기여했으며, {opposing.join('와 ')}의
+        반대 기여를 반영한 {outcome}
+      </>
+    );
   }
-  return `분석 결과, ${drivers.join('와 ')}가 온도 ${direction}에 기여하여 ${outcome}`;
+  return (
+    <>
+      분석 결과, {drivers.join('와 ')}가 온도 {direction}에 기여하여 {outcome}
+    </>
+  );
 }
 
 function Metric({
@@ -588,7 +605,7 @@ export default function PolicyWorkspace({
                                       : undefined
                                 }
                               >
-                                {signed(hasExplanation.ndvi.contributionC)}℃
+                                약 {signed(hasExplanation.ndvi.contributionC)}℃
                               </strong>
                             </div>
                             <div>
@@ -602,7 +619,7 @@ export default function PolicyWorkspace({
                                       : undefined
                                 }
                               >
-                                {signed(hasExplanation.ndmi.contributionC)}℃
+                                약 {signed(hasExplanation.ndmi.contributionC)}℃
                               </strong>
                             </div>
                           </div>
