@@ -189,12 +189,14 @@ export default function PolicyWorkspace({
   selected,
   mapSnapshot,
   mapSnapshotError,
+  onRetryMapSnapshot,
   onClose,
 }: {
   dataset: DatasetSummary;
   selected: GridMapItem;
   mapSnapshot?: MapSnapshot | null;
   mapSnapshotError?: string | null;
+  onRetryMapSnapshot?: () => void;
   onClose: () => void;
 }) {
   const gridAnalysis = useGridAnalysis(dataset.datasetId, selected.gridId);
@@ -443,10 +445,6 @@ export default function PolicyWorkspace({
               </button>
             </div>
             <PolicyEvidencePanel policy={policy} />
-            <p className="policy-footnote">
-              옥상 면적이 있어도 관측 품질에 따라 결과가 보류될 수 있습니다. 적용 가능 여부와 예측
-              가능 여부는 구분합니다.
-            </p>
           </>
         )}
         {step === 2 && (
@@ -512,29 +510,38 @@ export default function PolicyWorkspace({
             )}
             {error && !grid && <GridAnalysisPanel analysis={gridAnalysis} />}
             {(result || rangeResult || loading || rangeLoading) && (
-              <div className="policy-metrics">
-                <Metric
-                  label="적용 전 예측 LST"
-                  value={grid?.baselinePredictedLstC ?? rangeGrid?.baselinePredictedLstC}
-                />
-                <RangeMetric
-                  label="적용 후 예측 LST"
-                  lower={rangeGrid?.scenarioPredictedLstLowerC}
-                  upper={rangeGrid?.scenarioPredictedLstUpperC}
-                  pending={rangeLoading}
-                  failed={!!displayedRangeError}
-                  unavailable={rangeGrid?.qualityStatus === 'UNAVAILABLE'}
-                />
-                <RangeMetric
-                  label="예측 LST 변화량"
-                  lower={rangeGrid?.deltaLstLowerC}
-                  upper={rangeGrid?.deltaLstUpperC}
-                  delta
-                  pending={rangeLoading}
-                  failed={!!displayedRangeError}
-                  unavailable={rangeGrid?.qualityStatus === 'UNAVAILABLE'}
-                />
-              </div>
+              <>
+                <p className="policy-range-note">
+                  관측 LST는{' '}
+                  <strong className="policy-observation-source">
+                    2026년 6월 16일 위성 자료의 값
+                  </strong>
+                  입니다. 아래 적용 전·후 값은 같은 모델의 예측이며, 변화량은 두 예측의 차이입니다.
+                </p>
+                <div className="policy-metrics">
+                  <Metric
+                    label="적용 전 예측 LST"
+                    value={grid?.baselinePredictedLstC ?? rangeGrid?.baselinePredictedLstC}
+                  />
+                  <RangeMetric
+                    label="적용 후 예측 LST"
+                    lower={rangeGrid?.scenarioPredictedLstLowerC}
+                    upper={rangeGrid?.scenarioPredictedLstUpperC}
+                    pending={rangeLoading}
+                    failed={!!displayedRangeError}
+                    unavailable={rangeGrid?.qualityStatus === 'UNAVAILABLE'}
+                  />
+                  <RangeMetric
+                    label="예측 LST 변화량"
+                    lower={rangeGrid?.deltaLstLowerC}
+                    upper={rangeGrid?.deltaLstUpperC}
+                    delta
+                    pending={rangeLoading}
+                    failed={!!displayedRangeError}
+                    unavailable={rangeGrid?.qualityStatus === 'UNAVAILABLE'}
+                  />
+                </div>
+              </>
             )}
             {displayedRangeError && (
               <div className="policy-alert" role="alert">
@@ -553,7 +560,12 @@ export default function PolicyWorkspace({
             {grid && (
               <>
                 <section className="policy-interpretation-section" aria-label="XAI 분석 결과">
-                  <h3 className="result-section-heading">2. XAI 분석 결과</h3>
+                  <h3 className="result-section-heading">
+                    2. XAI 분석 결과{' '}
+                    <small className="policy-xai-definition">
+                      XAI란 AI의 분석 결과의 이유를 설명해주는 설명 AI
+                    </small>
+                  </h3>
                   <div className="policy-interpretation">
                     {change === null ? (
                       <>
@@ -562,7 +574,6 @@ export default function PolicyWorkspace({
                       </>
                     ) : (
                       <>
-                        <p className="policy-range-note">대표값 기준의 지수별 기여도입니다.</p>
                         <h4>{xaiSummary(grid)}</h4>
                         {hasExplanation && (
                           <div className="policy-contributions">
@@ -639,16 +650,17 @@ export default function PolicyWorkspace({
                         </tbody>
                       </table>
                     </div>
-                    <p>
-                      면적 비율의 변화가 아닌 모델 입력 지수의 변화입니다. 제공되지 않은 변화량은
-                      표시하지 않습니다.
-                    </p>
+                    <div className="policy-feature-definitions">
+                      <p>NDVI: 식생의 존재와 활력 정도를 나타내는 지수</p>
+                      <p>NDMI: 식생의 수분 상태를 나타내는 지수</p>
+                    </div>
                   </section>
                   <SelectionLocation
                     regionName={dataset.region.name}
                     selected={selected}
                     mapSnapshot={mapSnapshot}
                     mapSnapshotError={mapSnapshotError}
+                    onRetry={onRetryMapSnapshot}
                   />
                 </div>
                 {policy === 'street-trees' && result && (

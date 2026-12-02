@@ -193,6 +193,8 @@ try {
         window.parent.postMessage({ channel: 'urban-heat-vworld', event }, location.origin),
       event,
     );
+  assert.equal(await page.locator('.tree-availability-controls').getAttribute('open'), null);
+  await page.getByText('가로수 정책 적용 위치', { exact: true }).click();
   const checkbox = page.getByRole('switch', { name: '가로수 식재 가능 격자', exact: false });
   assert.equal(await checkbox.isDisabled(), true);
   const dataset = {
@@ -228,6 +230,7 @@ try {
   await waitCommand({ type: 'tree-availability', visible: false });
   assert.equal(await checkbox.count(), 0);
   await page.getByRole('button', { name: '열환경 조회', exact: true }).click();
+  await page.getByText('가로수 정책 적용 위치', { exact: true }).click();
   await waitCommand({ type: 'tree-availability', visible: true });
   // Parent-window spoofing cannot change a frame-owned marker count.
   await page.evaluate(() =>

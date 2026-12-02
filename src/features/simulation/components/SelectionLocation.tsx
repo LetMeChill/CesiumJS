@@ -6,11 +6,13 @@ export default function SelectionLocation({
   regionName,
   mapSnapshot,
   mapSnapshotError,
+  onRetry,
 }: {
   selected: GridMapItem;
   regionName?: string;
   mapSnapshot?: MapSnapshot | null;
   mapSnapshotError?: string | null;
+  onRetry?: () => void;
 }) {
   const image = mapSnapshot?.gridId === selected.gridId ? mapSnapshot : null;
   const points = selected.boundary.coordinates.flat(2);
@@ -34,7 +36,14 @@ export default function SelectionLocation({
           />
         </figure>
       ) : (
-        <p role="status">{mapSnapshotError ?? '열환경 지도 화면을 불러오는 중입니다.'}</p>
+        <div>
+          <p role="status">{mapSnapshotError ?? '열환경 지도 화면을 불러오는 중입니다.'}</p>
+          {mapSnapshotError && onRetry && (
+            <button type="button" onClick={onRetry}>
+              지도 다시 가져오기
+            </button>
+          )}
+        </div>
       )}
       <strong>{regionName ?? '인천광역시 미추홀구'}</strong>
       <code>{selected.gridId}</code>

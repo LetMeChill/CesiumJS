@@ -1,4 +1,7 @@
 import { useShelterPriorities, type ShelterCandidate } from '../../population/shelterPriorities';
+import { captureFailureMessage } from '../utils/mapSnapshot';
+import QuickDongNavigation from '../../population/QuickDongNavigation';
+import { dongSelection, type DongFeature } from '../../population/populationData';
 import ShelterPriorityPanel from '../../population/ShelterPriorityPanel';
 import ShadePriorityPanel from '../../population/ShadePriorityPanel';
 import {
@@ -17,7 +20,6 @@ import {
   usePopulationData,
   inPopulationDong,
   type PopulationMonth,
-  type PopulationMetric,
   type PopulationSelection,
 } from '../../population/populationData';
 import { useEffect, useRef, useState } from 'react';
@@ -37,7 +39,6 @@ export default function VworldMap() {
   const [mode, setMode] = useState<'heat' | 'population'>('heat');
   const modeRef = useRef<'heat' | 'population'>('heat');
   const [populationMonth, setPopulationMonth] = useState<PopulationMonth>('202610');
-  const [populationMetric, setPopulationMetric] = useState<PopulationMetric>('share');
   const [shelters, setShelters] = useState(true);
   const [shade, setShade] = useState(true);
   const [radius, setRadius] = useState<0 | 300 | 500>(0);
@@ -57,7 +58,12 @@ export default function VworldMap() {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [dataset, setDataset] = useState<DatasetSummary | null>(null);
-  const population = usePopulationData(mode === 'population', dataset?.region.regionId);
+  const [quickNavigationRequested, setQuickNavigationRequested] = useState(false);
+  const [quickDongCode, setQuickDongCode] = useState<string | null>(null);
+  const population = usePopulationData(
+    mode === 'population' || quickNavigationRequested,
+    dataset?.region.regionId,
+  );
   const [reviewType, setReviewType] = useState<'heat_shelter' | 'shade'>('heat_shelter');
   const [candidateVisible, setCandidateVisible] = useState(true);
   const [focusedCandidateId, setFocusedCandidateId] = useState<string | null>(null);
@@ -115,7 +121,6 @@ export default function VworldMap() {
   const [heatView, setHeatView] = useState<'roads' | 'area'>('roads');
   const [vegetation, setVegetation] = useState(false);
   const [colorStops, setColorStops] = useState<readonly LstColorStop[]>(LST_COLOR_STOPS);
-  const [names, setNames] = useState(false);
   const [surfaceWarning, setSurfaceWarning] = useState<string | null>(null);
   function send(command: MapCommand) {
     frameRef.current?.contentWindow?.postMessage(
@@ -123,7 +128,7 @@ export default function VworldMap() {
       location.origin,
     );
   }
-  function openPolicy() {
+  function requestMapSnapshot() {
     if (!selected) return;
     window.clearTimeout(snapshotTimer.current);
     setMapSnapshot(null);
@@ -132,13 +137,14 @@ export default function VworldMap() {
     snapshotRequest.current = request;
     snapshotTimer.current = window.setTimeout(() => {
       if (snapshotRequest.current?.requestId === request.requestId) {
-        snapshotRequest.current = null;
-        setMapSnapshotError(
-          '열환경 지도 화면을 가져오지 못했습니다. 작업창을 닫고 다시 열어주세요.',
-        );
+        // A delayed valid reply may still arrive; a retry replaces its request ID.
+        setMapSnapshotError(captureFailureMessage('TIMEOUT'));
       }
-    }, 5000);
+    }, 11000);
     send({ type: 'capture-selection', ...request });
+  }
+  function openPolicy() {
+    requestMapSnapshot();
     setPolicyOpen(true);
   }
   useEffect(() => {
@@ -169,10 +175,7 @@ export default function VworldMap() {
         ) {
           setMapSnapshot(image);
           setMapSnapshotError(null);
-        } else
-          setMapSnapshotError(
-            '열환경 지도 화면을 가져오지 못했습니다. 작업창을 닫고 다시 열어주세요.',
-          );
+        } else setMapSnapshotError(captureFailureMessage(event.error));
       } else if (event?.type === 'tree-availability') {
         if (
           Number.isInteger(event.count) &&
@@ -236,7 +239,7 @@ export default function VworldMap() {
         roadOpacity,
         heatView,
         vegetation: vegetation && mode === 'heat',
-        names,
+        names: false,
       });
   }, [
     mode,
@@ -247,7 +250,6 @@ export default function VworldMap() {
     heatmapReady,
     heatView,
     vegetation,
-    names,
   ]);
   useEffect(() => {
     if (heatmapReady)
@@ -255,7 +257,6 @@ export default function VworldMap() {
         type: 'population',
         visible: mode === 'population',
         month: populationMonth,
-        metric: populationMetric,
         shelters,
         shade,
         radius,
@@ -265,7 +266,6 @@ export default function VworldMap() {
   }, [
     mode,
     populationMonth,
-    populationMetric,
     shelters,
     shade,
     radius,
@@ -318,6 +318,16 @@ export default function VworldMap() {
     shadePriorities.selected,
     focusedShadeCandidate,
   ]);
+  const quickDong =
+    population.data?.dongs.find((d) => d.properties.dongCode === quickDongCode) ?? null;
+  useEffect(() => {
+    if (heatmapReady) send({ type: 'dong-boundary', dong: quickDong });
+  }, [heatmapReady, quickDong]);
+  function navigateDong(dong: DongFeature) {
+    setQuickDongCode(dong.properties.dongCode);
+    if (mode === 'population') selectPopulation(dongSelection(dong));
+    send({ type: 'dong-boundary', dong, focus: true });
+  }
   function switchMode(next: 'heat' | 'population') {
     modeRef.current = next;
     setMode(next);
@@ -409,8 +419,6 @@ export default function VworldMap() {
             retry={population.retry}
             month={populationMonth}
             setMonth={setPopulationMonth}
-            metric={populationMetric}
-            setMetric={setPopulationMetric}
             shelters={shelters}
             setShelters={setShelters}
             shade={shade}
@@ -532,88 +540,76 @@ export default function VworldMap() {
                 disabled={heatView !== 'roads' || !heatVisible}
                 onChange={(e) => setRoadOpacity(Number(e.target.value))}
               />
-              <label className="check-row">
-                <input
-                  type="checkbox"
-                  checked={names}
-                  disabled={!heatmapReady}
-                  onChange={(e) => setNames(e.target.checked)}
-                />
-                장소 이름 표시
-              </label>
               {surfaceWarning && <p role="alert">{surfaceWarning}</p>}
-              <p className="muted">브이월드가 제공하는 외관 포함 3D 건물입니다.</p>
             </div>
-            <div className="control-section tree-availability-controls">
-              <h3>정책 적용 위치</h3>
-              <label className="tree-visibility-toggle">
-                <span className="tree-toggle-title">
-                  가로수 식재 가능 격자
-                  {treeCount !== null && !treeError && <span className="pill">{treeCount}개</span>}
-                </span>
-                <span className="tree-toggle-control">
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    aria-label="가로수 식재 가능 격자 표시"
-                    checked={treesVisible}
-                    disabled={!heatmapReady || treeCount === null || !!treeError || treeCount === 0}
-                    onChange={(event) => setTreesVisible(event.target.checked)}
-                  />
-                  <span className="tree-toggle-track" aria-hidden="true" />
-                  <span className="tree-toggle-state" aria-hidden="true">
-                    {treesVisible ? 'ON' : 'OFF'}
+            <details className="control-section tree-availability-controls">
+              <summary>가로수 정책 적용 위치</summary>
+              <div className="tree-availability-content">
+                <label className="tree-visibility-toggle">
+                  <span className="tree-toggle-title">
+                    가로수 식재 가능 격자
+                    {treeCount !== null && !treeError && (
+                      <span className="pill">{treeCount}개</span>
+                    )}
                   </span>
-                </span>
-              </label>
-              <p className="muted">
-                <span className="tree-availability-symbol" aria-hidden="true" />
-                초록색 표시를 클릭하면 해당 격자를 선택합니다.
-              </p>
-              <button
-                type="button"
-                className="location-button"
-                disabled={!heatmapReady || !treeCount || !!treeError}
-                onClick={() => {
-                  setTreesVisible(true);
-                  send({ type: 'tree-availability', visible: true });
-                  send({ type: 'focus-tree-availability' });
-                }}
-              >
-                가능 격자 모아보기 <span aria-hidden="true">↗</span>
-              </button>
-              {treeError ? (
-                <p className="muted" role="status">
-                  {treeError}
+                  <span className="tree-toggle-control">
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      aria-label="가로수 식재 가능 격자 표시"
+                      checked={treesVisible}
+                      disabled={
+                        !heatmapReady || treeCount === null || !!treeError || treeCount === 0
+                      }
+                      onChange={(event) => setTreesVisible(event.target.checked)}
+                    />
+                    <span className="tree-toggle-track" aria-hidden="true" />
+                    <span className="tree-toggle-state" aria-hidden="true">
+                      {treesVisible ? 'ON' : 'OFF'}
+                    </span>
+                  </span>
+                </label>
+                <p className="muted">
+                  <span className="tree-availability-symbol" aria-hidden="true" />
+                  초록색 표시를 클릭하면 해당 격자를 선택합니다.
                 </p>
-              ) : treeCount === null ? (
-                <p className="muted" role="status">
-                  가로수 적용 위치를 불러오는 중입니다.
-                </p>
-              ) : treeCount === 0 ? (
-                <p className="muted">현재 기준 자료에 적용 가능한 격자가 없습니다.</p>
-              ) : null}
-            </div>
+                <button
+                  type="button"
+                  className="location-button"
+                  disabled={!heatmapReady || !treeCount || !!treeError}
+                  onClick={() => {
+                    setTreesVisible(true);
+                    send({ type: 'tree-availability', visible: true });
+                    send({ type: 'focus-tree-availability' });
+                  }}
+                >
+                  가능 격자 모아보기 <span aria-hidden="true">↗</span>
+                </button>
+                {treeError ? (
+                  <p className="muted" role="status">
+                    {treeError}
+                  </p>
+                ) : treeCount === null ? (
+                  <p className="muted" role="status">
+                    가로수 적용 위치를 불러오는 중입니다.
+                  </p>
+                ) : treeCount === 0 ? (
+                  <p className="muted">현재 기준 자료에 적용 가능한 격자가 없습니다.</p>
+                ) : null}
+              </div>
+            </details>
           </>
         )}
-        <div className="control-section">
-          <h3>지도 이동</h3>
-          <button
-            className="location-button"
-            onClick={() => send({ type: 'focus', target: 'presentation' })}
-          >
-            발표 구도 도로와 건물 <span>↗</span>
-          </button>
-          <button
-            className="location-button"
-            onClick={() => send({ type: 'focus', target: 'whole' })}
-          >
-            미추홀구 전체 보기 <span>↗</span>
-          </button>
-          <button className="location-button" onClick={() => send({ type: 'focus', target: 'sk' })}>
-            인하대학교 SK뷰 주변 <span>↗</span>
-          </button>
-        </div>
+        <QuickDongNavigation
+          data={population.data}
+          loading={population.loading}
+          error={population.error}
+          ready={heatmapReady}
+          selectedCode={quickDongCode}
+          onExpand={() => setQuickNavigationRequested(true)}
+          onSelect={navigateDong}
+          onRetry={population.retry}
+        />
         {mode === 'heat' && (
           <div className="control-section map-dataset-info">
             <h3>기준 자료</h3>
@@ -645,8 +641,7 @@ export default function VworldMap() {
         <div className="map-top-label">
           {mode === 'population' ? (
             <>
-              65세 이상 {populationMetric === 'share' ? '인구 비율' : '인구 수'}{' '}
-              <span>행정동 통계</span>
+              65세 이상 인구 비율 <span>행정동 통계</span>
             </>
           ) : heatVisible ? (
             <>
@@ -670,9 +665,7 @@ export default function VworldMap() {
             </div>
           </div>
         )}
-        {mode === 'population' && (
-          <PopulationLegend metric={populationMetric} month={populationMonth} />
-        )}
+        {mode === 'population' && <PopulationLegend month={populationMonth} />}
         {mode === 'population' && (population.loading || population.error) && (
           <div className="population-layer-status" role={population.error ? 'alert' : 'status'}>
             {population.error ?? '인구·시설 지도를 준비하고 있습니다.'}
@@ -726,8 +719,12 @@ export default function VworldMap() {
                 ? `${selected.areaM2.toLocaleString('ko-KR', { maximumFractionDigits: 1 })} ㎡`
                 : '—'}
             </dd>
-            <dt>자료 기준</dt>
-            <dd>2026. 6. 16.</dd>
+            <dt>
+              <strong>자료 기준</strong>
+            </dt>
+            <dd className="grid-reference-date">
+              <strong>2026. 6. 16.</strong>
+            </dd>
           </dl>
           {spatialPreview && (
             <div className="spatial-preview-controls">
@@ -835,6 +832,7 @@ export default function VworldMap() {
           selected={selected}
           mapSnapshot={mapSnapshot}
           mapSnapshotError={mapSnapshotError}
+          onRetryMapSnapshot={requestMapSnapshot}
           onClose={() => setPolicyOpen(false)}
         />
       )}

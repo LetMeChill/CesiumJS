@@ -604,3 +604,20 @@ summary:focus-visible {
 .grid-info-list dt {
   font-weight: 600;
 }
+
+.tree-availability-controls > summary {
+  color: #2b4035;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tree-availability-controls > summary:focus-visible {
+  outline: 3px solid #7950a1;
+  outline-offset: 5px;
+}
+.tree-availability-content {
+  padding-top: 14px;
+}
+.grid-info-list .grid-reference-date {
+  color: #c62828;
+}

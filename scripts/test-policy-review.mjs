@@ -115,7 +115,7 @@ try {
     return { data };
   });
   await page.evaluate((data) => window.showReview(data, '202610'), check.data);
-  await page.getByRole('heading', { name: '보호시설 확충 검토' }).waitFor();
+  await page.getByLabel('검토할 정책', { exact: true }).waitFor();
   await page.getByText('그늘막 추천 패널', { exact: true }).waitFor();
   assert.equal(
     await page.locator('.protection-review').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
@@ -149,7 +149,7 @@ try {
       );
     }, live);
     await page.evaluate((data) => window.showReview(data, '202610'), live);
-    await page.getByRole('heading', { name: '보호시설 확충 검토' }).waitFor();
+    await page.getByLabel('검토할 정책', { exact: true }).waitFor();
     if (process.env.POLICY_REVIEW_SCREENSHOT)
       await page.screenshot({ path: process.env.POLICY_REVIEW_SCREENSHOT, fullPage: true });
     console.log('Current-data candidates:', JSON.stringify(result));

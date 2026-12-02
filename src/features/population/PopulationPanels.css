@@ -122,7 +122,7 @@
   margin-left: auto;
   font-size: 14px;
 }
-.population-dong-list > button {
+.population-dong-list-content > button {
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -136,15 +136,15 @@
   font: 500 14px var(--app-font-family);
   cursor: pointer;
 }
-.population-dong-list > button[aria-pressed='true'] {
+.population-dong-list-content > button[aria-pressed='true'] {
   background: #f0eaf5;
   color: #4d2b68;
   font-weight: 700;
 }
-.population-dong-list > button strong {
+.population-dong-list-content > button strong {
   font-variant-numeric: tabular-nums;
 }
-.population-dong-list > button:hover {
+.population-dong-list-content > button:hover {
   background: #f7f4f9;
 }
 .population-sources {
@@ -357,7 +357,7 @@
   .population-detail {
     max-height: 190px;
   }
-  .population-dong-list > button {
+  .population-dong-list-content > button {
     padding: 12px 3px;
   }
   .population-layer-status {
@@ -436,4 +436,37 @@ body:has(.heat-dashboard) {
 .population-facility-list > h3 {
   font-size: 16px;
   line-height: 1.5;
+}
+
+.population-facility-controls > summary {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b4035;
+  cursor: pointer;
+}
+.population-facility-controls > summary:focus-visible {
+  outline: 3px solid #7950a1;
+  outline-offset: 5px;
+}
+.population-facility-controls-content {
+  padding-top: 12px;
+}
+.protection-review .policy-review-label {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.population-dong-list > summary {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b4035;
+  cursor: pointer;
+}
+.population-dong-list > summary:focus-visible {
+  outline: 3px solid #7950a1;
+  outline-offset: 5px;
+}
+.population-dong-list-content {
+  padding-top: 12px;
 }

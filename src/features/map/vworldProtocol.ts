@@ -2,11 +2,22 @@ import type {
   ShelterCandidateLayerCommand,
   ShadeCandidateLayerCommand,
 } from './layers/createShelterCandidateLayer';
-import type { PopulationLayerCommand, PopulationSelection } from '../population/populationData';
+import type {
+  PopulationLayerCommand,
+  PopulationSelection,
+  DongFeature,
+} from '../population/populationData';
 import type { LstColorStop } from './utils/lstColor';
 import type { DatasetSummary } from '../dataset/api/datasetApi';
 import type { GridMapItem } from '../grid/api/gridApi';
 
+export type MapCaptureFailure =
+  | 'TIMEOUT'
+  | 'OUTSIDE_VIEW'
+  | 'CANVAS_UNAVAILABLE'
+  | 'READ_BLOCKED'
+  | 'GRID_MISMATCH'
+  | 'CAPTURE_FAILED';
 export interface MapSnapshot {
   gridId: string;
   imageUrl: string;
@@ -18,6 +29,7 @@ export interface MapSnapshot {
 export type MapCommand =
   | ShelterCandidateLayerCommand
   | ShadeCandidateLayerCommand
+  | { type: 'dong-boundary'; dong: DongFeature | null; focus?: boolean }
   | { type: 'tree-availability'; visible: boolean }
   | { type: 'focus-tree-availability' }
   | { type: 'capture-selection'; requestId: string; gridId: string }
@@ -39,7 +51,13 @@ export type MapEvent =
   | { type: 'shelter-candidate-selected'; candidateId: string }
   | { type: 'shade-candidate-selected'; candidateId: string }
   | { type: 'tree-availability'; count: number; error: string | null }
-  | { type: 'selection-snapshot'; requestId: string; gridId: string; snapshot: MapSnapshot | null }
+  | {
+      type: 'selection-snapshot';
+      requestId: string;
+      gridId: string;
+      snapshot: MapSnapshot | null;
+      error?: MapCaptureFailure;
+    }
   | { type: 'population-selected'; selection: PopulationSelection }
   | {
       type: 'ready';

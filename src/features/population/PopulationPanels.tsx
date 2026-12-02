@@ -1,7 +1,8 @@
+import PopulationShareComparison from './PopulationShareComparison';
 import type { ReactNode } from 'react';
 import type { ShelterCandidate } from './shelterPriorities';
 import { ShelterCandidateFacts } from './ShelterPriorityPanel';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { ShadeCandidateFacts } from './ShadePriorityPanel';
 import { shadeName, type ShadeCandidate } from './shadePriorities';
 import {
@@ -11,7 +12,6 @@ import {
   POPULATION_COLORS,
   populationBreaks,
   type PopulationData,
-  type PopulationMetric,
   type PopulationMonth,
   type PopulationSelection,
 } from './populationData';
@@ -27,8 +27,6 @@ export function PopulationControls({
   retry,
   month,
   setMonth,
-  metric,
-  setMetric,
   shelters,
   setShelters,
   shade,
@@ -47,8 +45,6 @@ export function PopulationControls({
   retry: () => void;
   month: PopulationMonth;
   setMonth: (m: PopulationMonth) => void;
-  metric: PopulationMetric;
-  setMetric: (m: PopulationMetric) => void;
   shelters: boolean;
   setShelters: (b: boolean) => void;
   shade: boolean;
@@ -100,116 +96,95 @@ export function PopulationControls({
           <option value="202610">2026년 10월</option>
           <option value="202606">2026년 6월 (열관측과 같은 달)</option>
         </select>
-        <fieldset className="population-fieldset">
-          <legend>지도 색상 기준</legend>
-          <label>
-            <input
-              type="radio"
-              name="population-metric"
-              checked={metric === 'share'}
-              onChange={() => setMetric('share')}
-            />
-            65세 이상 비율
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="population-metric"
-              checked={metric === 'count'}
-              onChange={() => setMetric('count')}
-            />
-            65세 이상 인구 수
-          </label>
-        </fieldset>
         <p className="population-note">
           크기가 서로 다른 행정동의 통계입니다. 30m 격자별 인구나 현재 머무는 인구를 뜻하지
           않습니다.
         </p>
       </section>
-      <section className="control-section">
-        <h3>기존 폭염 보호시설</h3>
-        <label className="check-row">
-          <input
-            type="checkbox"
-            checked={shelters}
-            onChange={(e) => setShelters(e.target.checked)}
-          />
-          <i className="facility-key shelter-key" />
-          무더위쉼터{' '}
-          <b>
-            {data ? count(data.facilities.filter((f) => f.type === 'heat_shelter').length) : '—'}
-          </b>
-        </label>
-        <label className="check-row">
-          <input type="checkbox" checked={shade} onChange={(e) => setShade(e.target.checked)} />
-          <i className="facility-key shade-key" />
-          그늘막{' '}
-          <b>{data ? count(data.facilities.filter((f) => f.type === 'shade').length) : '—'}</b>
-        </label>
-        <label className="check-row">
-          <input
-            type="checkbox"
-            checked={buildings}
-            onChange={(e) => setBuildings(e.target.checked)}
-          />
-          3D 건물
-        </label>
-        <label className="population-label" htmlFor="population-radius">
-          선택 지점 주변 거리
-        </label>
-        <select
-          id="population-radius"
-          disabled={!selected}
-          value={radius}
-          onChange={(e) => setRadius(Number(e.target.value) as 0 | 300 | 500)}
-        >
-          <option value="0">표시 안 함</option>
-          <option value="300">직선거리 300m</option>
-          <option value="500">직선거리 500m</option>
-        </select>
-        <p className="population-note">
-          지도나 시설을 선택한 뒤 확인하세요. 실제 보행 경로·시간이 아닙니다.
-        </p>
-      </section>
+      <details className="control-section population-facility-controls">
+        <summary>기존 폭염 보호시설</summary>
+        <div className="population-facility-controls-content">
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={shelters}
+              onChange={(e) => setShelters(e.target.checked)}
+            />
+            <i className="facility-key shelter-key" />
+            무더위쉼터{' '}
+            <b>
+              {data ? count(data.facilities.filter((f) => f.type === 'heat_shelter').length) : '—'}
+            </b>
+          </label>
+          <label className="check-row">
+            <input type="checkbox" checked={shade} onChange={(e) => setShade(e.target.checked)} />
+            <i className="facility-key shade-key" />
+            그늘막{' '}
+            <b>{data ? count(data.facilities.filter((f) => f.type === 'shade').length) : '—'}</b>
+          </label>
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={buildings}
+              onChange={(e) => setBuildings(e.target.checked)}
+            />
+            3D 건물
+          </label>
+          <label className="population-label" htmlFor="population-radius">
+            선택 지점 주변 거리
+          </label>
+          <select
+            id="population-radius"
+            disabled={!selected}
+            value={radius}
+            onChange={(e) => setRadius(Number(e.target.value) as 0 | 300 | 500)}
+          >
+            <option value="0">표시 안 함</option>
+            <option value="300">직선거리 300m</option>
+            <option value="500">직선거리 500m</option>
+          </select>
+          <p className="population-note">
+            지도나 시설을 선택한 뒤 확인하세요. 실제 보행 경로·시간이 아닙니다.
+          </p>
+        </div>
+      </details>
       {review}
-      <section className="control-section population-dong-list">
-        <h3>행정동 선택</h3>
-        <label className="population-label" htmlFor="dong-search">
-          행정동 찾기
-        </label>
-        <input
-          id="dong-search"
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="예: 주안1동"
-        />
-        <p className="population-note">
-          동 이름순 / {metric === 'share' ? '65세 이상 비율' : '65세 이상 인구 수'}
-        </p>
-        {data?.dongs
-          .filter((d) =>
-            d.properties.dongName.replace(/[·.]/g, '').includes(search.replace(/[·.]/g, '')),
-          )
-          .sort((a, b) => a.properties.dongName.localeCompare(b.properties.dongName, 'ko'))
-          .map((d) => (
-            <button
-              type="button"
-              key={d.properties.dongCode}
-              aria-pressed={selected?.dongCode === d.properties.dongCode}
-              onClick={() => onSelect(dongSelection(d))}
-            >
-              <span>{d.properties.dongName.replaceAll('·', '.')}</span>
-              <strong>
-                {metric === 'share'
-                  ? d.properties.statistics[month].share65PlusPct === null
+      <details className="control-section population-dong-list">
+        <summary>행정동 선택</summary>
+        <div className="population-dong-list-content">
+          <label className="population-label" htmlFor="dong-search">
+            행정동 찾기
+          </label>
+          <input
+            id="dong-search"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="예: 주안1동"
+          />
+          <p className="population-note">동 이름순 / 65세 이상 비율</p>
+          {data?.dongs
+            .filter((d) =>
+              d.properties.dongName.replace(/[·.]/g, '').includes(search.replace(/[·.]/g, '')),
+            )
+            .sort((a, b) => a.properties.dongName.localeCompare(b.properties.dongName, 'ko'))
+            .map((d) => (
+              <button
+                type="button"
+                key={d.properties.dongCode}
+                aria-pressed={selected?.dongCode === d.properties.dongCode}
+                onClick={() => onSelect(dongSelection(d))}
+              >
+                <span>{d.properties.dongName.replaceAll('·', '.')}</span>
+                <strong>
+                  {d.properties.statistics[month].share65PlusPct === null
                     ? '정보 없음'
-                    : `${d.properties.statistics[month].share65PlusPct?.toFixed(1)}%`
-                  : `${count(d.properties.statistics[month].population65Plus)}명`}
-              </strong>
-            </button>
-          ))}
-      </section>
+                    : `${d.properties.statistics[month].share65PlusPct?.toFixed(1)}%`}
+                </strong>
+              </button>
+            ))}
+        </div>
+      </details>
       <details className="population-sources">
         <summary>자료 출처와 기준일</summary>
         <p>인구: 미추홀구청 주민등록인구통계, {monthName(month)}.</p>
@@ -231,17 +206,11 @@ export function PopulationControls({
     </div>
   );
 }
-export function PopulationLegend({
-  metric,
-  month,
-}: {
-  metric: PopulationMetric;
-  month: PopulationMonth;
-}) {
-  const breaks = populationBreaks(metric);
+export function PopulationLegend({ month }: { month: PopulationMonth }) {
+  const breaks = populationBreaks();
   return (
     <div className="temperature-legend population-legend" aria-label="고령 인구 범례">
-      <strong>{metric === 'share' ? '65세 이상 인구 비율 (%)' : '65세 이상 인구 수 (명)'}</strong>
+      <strong>65세 이상 인구 비율 (%)</strong>
       <div className="population-color-scale">
         {POPULATION_COLORS.map((c) => (
           <i key={c} style={{ background: c }} />
@@ -293,6 +262,8 @@ export function PopulationDetail({
   const nearby = radius
     ? data.facilities.filter((f) => distanceMeters(selection.point, f) <= radius)
     : [];
+  const comparisonTrigger = useRef<HTMLButtonElement>(null);
+  const [comparisonOpen, setComparisonOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | 'heat_shelter' | 'shade'>('all');
   return (
     <aside className="dashboard-detail population-detail">
@@ -338,6 +309,17 @@ export function PopulationDetail({
           </p>
         </section>
       )}
+      {comparisonOpen && (
+        <PopulationShareComparison
+          data={data}
+          month={month}
+          selectedDongCode={selection.dongCode}
+          onClose={() => {
+            setComparisonOpen(false);
+            requestAnimationFrame(() => comparisonTrigger.current?.focus());
+          }}
+        />
+      )}
       <p className="population-note">{monthName(month)} 주민등록 인구</p>
       {stats && (
         <>
@@ -347,6 +329,14 @@ export function PopulationDetail({
               {stats.share65PlusPct === null ? '정보 없음' : stats.share65PlusPct.toFixed(1)}
               {stats.share65PlusPct !== null && <small>%</small>}
             </strong>
+            <button
+              type="button"
+              ref={comparisonTrigger}
+              className="population-share-open"
+              onClick={() => setComparisonOpen(true)}
+            >
+              행정동별 비율 비교
+            </button>
           </div>
           <dl className="detail-list">
             <dt>65세 이상 인구</dt>
@@ -456,8 +446,8 @@ export function PopulationDetail({
         )}
       </section>
       <p className="data-note">
-        쉼터 후보는 고정 자료의 온도·연령별 신규 수혜 점수로 추천합니다. 그늘막 확충 참고 지역은
-        선택한 인구 기준월의 시설 수 대비 고령 인구를 비교합니다.
+        쉼터 후보는 고정 자료의 온도·연령별 신규 수혜 점수로 추천합니다. 그늘막 후보는 대기 지점별
+        승하차·온도·고령 추정 인구·기존 그늘막 거리 점수로 추천합니다.
       </p>
     </aside>
   );

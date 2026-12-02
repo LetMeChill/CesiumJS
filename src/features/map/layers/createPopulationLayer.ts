@@ -28,10 +28,8 @@ export function createPopulationLayer(
     source.entities.removeAll();
     for (const d of command.data.dongs) {
       const stats = d.properties.statistics[command.month];
-      const value = command.metric === 'share' ? stats.share65PlusPct : stats.population65Plus;
-      const color = C.Color.fromCssColorString(populationColor(value, command.metric)).withAlpha(
-        0.66,
-      );
+      const value = stats.share65PlusPct;
+      const color = C.Color.fromCssColorString(populationColor(value)).withAlpha(0.66);
       for (const [index, polygon] of d.geometry.coordinates.entries()) {
         source.entities.add({
           id: `population-dong-${d.properties.dongCode}-${index}`,

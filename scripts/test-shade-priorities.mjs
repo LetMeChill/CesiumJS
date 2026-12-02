@@ -194,6 +194,7 @@ try {
   await waitCount(9);
   assert.deepEqual(requests.at(-1).ids, ['shade-0399', 'shade-0678']);
   const count = requests.length;
+  await page.getByText('기존 폭염 보호시설', { exact: true }).click();
   const master = page.getByRole('checkbox', { name: /^그늘막/ });
   await master.uncheck();
   await frame.waitForFunction(

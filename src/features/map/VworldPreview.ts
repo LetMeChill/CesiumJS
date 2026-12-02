@@ -1,10 +1,11 @@
+import { createDongBoundaryLayer } from './layers/createDongBoundaryLayer';
 import { createShelterCandidateLayer } from './layers/createShelterCandidateLayer';
 import { getAvailability } from '../simulation/api/simulationApi';
 import {
   createTreeAvailabilityLayer,
   treeAvailabilityGrids,
 } from './layers/createTreeAvailabilityLayer';
-import { captureMapSnapshot } from './utils/mapSnapshot';
+import { captureMapSnapshot, captureFailure } from './utils/mapSnapshot';
 import { trackMapRendering } from './utils/mapRenderingMetrics';
 import { createGridPicker } from './utils/gridPicker';
 import { createPopulationLayer } from './layers/createPopulationLayer';
@@ -12,7 +13,7 @@ import { loadMapRasters } from './utils/preparedMapAssets';
 import { MAP_CHANNEL, type MapCommand, type MapEvent } from './vworldProtocol';
 import { type GridMapData, type GridMapItem } from '../grid/api/gridApi';
 import { loadMapData } from './utils/loadMapData';
-import { measureMapStage } from './utils/mapPerformance';
+import { measureMapStage, mapFailureMessage, MapStageError } from './utils/mapPerformance';
 import type { Viewer, ImageryLayer, Cartesian2 } from 'cesium';
 import './VworldPreview.css';
 
@@ -50,6 +51,7 @@ let viewer: Viewer | undefined;
 let heatLayer: ImageryLayer | undefined;
 let roadLayer: ImageryLayer | undefined;
 let greenLayer: ImageryLayer | undefined;
+let dongBoundaryLayer: ReturnType<typeof createDongBoundaryLayer> | undefined;
 let populationLayer: ReturnType<typeof createPopulationLayer> | undefined;
 let shelterCandidateLayer: ReturnType<typeof createShelterCandidateLayer> | undefined;
 let shadeCandidateLayer: ReturnType<typeof createShelterCandidateLayer> | undefined;
@@ -63,6 +65,7 @@ window.addEventListener(
     controller.abort();
     stopClick?.();
     populationLayer?.destroy();
+    dongBoundaryLayer?.destroy();
     shelterCandidateLayer?.destroy();
     shadeCandidateLayer?.destroy();
     treeAvailabilityLayer?.destroy();
@@ -168,6 +171,7 @@ async function main() {
   if (!mapViewer) throw new Error('브이월드 뷰어 없음');
   viewer = mapViewer;
   trackMapRendering(mapViewer, controller.signal);
+  dongBoundaryLayer = createDongBoundaryLayer(C, mapViewer);
   populationLayer = createPopulationLayer(C, mapViewer, (selection) =>
     notify({ type: 'population-selected', selection }),
   );
@@ -318,6 +322,7 @@ async function main() {
           requestId: command.requestId,
           gridId: command.gridId,
           snapshot: null,
+          error: 'GRID_MISMATCH',
         });
         return;
       }
@@ -329,17 +334,20 @@ async function main() {
             gridId: grid.gridId,
             snapshot,
           }),
-        () =>
+        (error: unknown) =>
           notify({
             type: 'selection-snapshot',
             requestId: command.requestId,
             gridId: grid.gridId,
             snapshot: null,
+            error: captureFailure(error),
           }),
       );
       return;
     }
-    if (command.type === 'tree-availability') {
+    if (command.type === 'dong-boundary') {
+      dongBoundaryLayer?.update(command.dong, command.focus);
+    } else if (command.type === 'tree-availability') {
       treesVisible = command.visible === true;
       treeAvailabilityLayer?.setVisible(treesVisible);
     } else if (command.type === 'focus-tree-availability') {
@@ -426,9 +434,18 @@ async function main() {
   status.textContent = `연결 완료 · ${data.count.toLocaleString('ko-KR')}개 격자 · 브이월드 외관 표시 확인 필요`;
   mapViewer.scene.requestRender();
 }
-void main().catch(() => {
+void main().catch((error: unknown) => {
   controller.abort();
-  const message = '지도 연결에 실패했습니다. 브이월드 인증 설정과 백엔드 실행 상태를 확인해주세요.';
+  console.error('[urban-heat:map-init]', {
+    stage: error instanceof MapStageError ? error.stage : 'sdk-setup',
+    error:
+      error instanceof MapStageError && error.cause instanceof Error
+        ? error.cause.name
+        : error instanceof Error
+          ? error.name
+          : 'UnknownError',
+  });
+  const message = mapFailureMessage(error);
   status.textContent = message;
   notify({ type: 'error', message });
 });

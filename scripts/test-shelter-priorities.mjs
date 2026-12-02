@@ -190,6 +190,8 @@ try {
       n,
     );
   await waitCount(7);
+  assert.equal(await panel.locator('.shelter-recommendation-list').getAttribute('open'), null);
+  await panel.locator('.shelter-recommendation-list>summary').click();
   assert.match(await cards.first().innerText(), /노적산경로당[\s\S]*546\.61/);
   assert.ok(
     (await cards.allTextContents())[1].includes('어울림경로당'),
@@ -221,11 +223,14 @@ try {
       .getByRole('heading', { name: '노적산경로당' })
       .count(),
   );
-  const add = (id) =>
-    panel
+  const add = async (id) => {
+    const list = panel.locator('.shelter-recommendation-list');
+    if ((await list.getAttribute('open')) === null) await list.locator('summary').click();
+    await panel
       .locator(`[data-candidate-id="${id}"]`)
       .getByRole('button', { name: '선택에 추가' })
       .click();
+  };
   await add('candidate-20');
   await waitCount(4);
   assert.deepEqual(requests.at(-1).ids, ['candidate-20']);
@@ -261,6 +266,8 @@ try {
   // The existing shelter switch is the master map visibility control.
   await add('candidate-20');
   await waitCount(4);
+  assert.equal(await page.locator('.population-facility-controls').getAttribute('open'), null);
+  await page.getByText('기존 폭염 보호시설', { exact: true }).click();
   const masterShelters = page.getByRole('checkbox', { name: /^무더위쉼터/ });
   const beforeHideRequests = requests.length;
   await masterShelters.uncheck();
@@ -349,7 +356,7 @@ try {
   assert.ok(release);
   release();
   mode = 'normal';
-  await page.getByRole('heading', { name: '현재 추천 7곳' }).waitFor();
+  await page.getByText('현재 추천 7곳', { exact: true }).waitFor();
   for (const width of [1388, 1024, 390]) {
     await page.setViewportSize({ width, height: 850 });
     assert.equal(

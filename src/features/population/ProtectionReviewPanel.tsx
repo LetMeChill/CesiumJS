@@ -10,9 +10,8 @@ export default function ProtectionReviewPanel({
   children: ReactNode;
 }) {
   return (
-    <section className="control-section protection-review" aria-label="보호시설 확충 검토 순서">
-      <h3>보호시설 확충 검토</h3>
-      <label className="population-label" htmlFor="protection-review-type">
+    <section className="control-section protection-review" aria-label="폭염 보호시설 정책 검토">
+      <label className="population-label policy-review-label" htmlFor="protection-review-type">
         검토할 정책
       </label>
       <select

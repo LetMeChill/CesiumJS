@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ShelterCandidate, ShelterPriorityState } from './shelterPriorities';
 import './ShelterPriorityPanel.css';
 const count = (n: number) => n.toLocaleString('ko-KR');
@@ -46,6 +47,7 @@ export default function ShelterPriorityPanel({
   mapEnabled: boolean;
   setVisible: (visible: boolean) => void;
 }) {
+  const [recommendationsOpen, setRecommendationsOpen] = useState(false);
   return (
     <div className="shelter-priorities" aria-label="쉼터 추가 후보 추천">
       <h4>쉼터 추가 후보 추천</h4>
@@ -105,45 +107,48 @@ export default function ShelterPriorityPanel({
         )}
         {state.data && (
           <>
-            <p className="population-note">
-              온도 기준일 {state.data.observationDate} · 인구 표시월과 별개인 고정 자료
-            </p>
-            <h4>현재 추천 {state.data.candidates.length}곳</h4>
-            <ol className="shelter-candidates">
-              {state.data.candidates.map((c, index) => (
-                <li key={c.candidateId} data-candidate-id={c.candidateId}>
-                  <article className={focusedId === c.candidateId ? 'focused' : undefined}>
-                    <button
-                      type="button"
-                      className="shelter-location"
-                      aria-label={`${c.name} 위치 보기`}
-                      aria-pressed={focusedId === c.candidateId}
-                      onClick={() => onFocus(c)}
-                    >
-                      <span className="shelter-rank">{index + 1}</span>
-                      <strong>{c.name}</strong>
-                      <span>{c.dong}</span>
-                    </button>
-                    <ShelterCandidateFacts candidate={c} />
-                    <button
-                      type="button"
-                      className="shelter-add"
-                      onClick={() => {
-                        state.add(c);
-                        onFocus(c);
-                      }}
-                    >
-                      선택에 추가
-                    </button>
-                  </article>
-                </li>
-              ))}
-            </ol>
-            {!state.data.candidates.length && (
-              <p className="population-note">
-                현재 선택 조건에서 추가 고온 수혜가 있는 후보가 없습니다.
-              </p>
-            )}
+            <details
+              className="shelter-recommendation-list"
+              open={recommendationsOpen}
+              onToggle={(e) => setRecommendationsOpen(e.currentTarget.open)}
+            >
+              <summary>현재 추천 {state.data.candidates.length}곳</summary>
+              <ol className="shelter-candidates">
+                {state.data.candidates.map((c, index) => (
+                  <li key={c.candidateId} data-candidate-id={c.candidateId}>
+                    <article className={focusedId === c.candidateId ? 'focused' : undefined}>
+                      <button
+                        type="button"
+                        className="shelter-location"
+                        aria-label={`${c.name} 위치 보기`}
+                        aria-pressed={focusedId === c.candidateId}
+                        onClick={() => onFocus(c)}
+                      >
+                        <span className="shelter-rank">{index + 1}</span>
+                        <strong>{c.name}</strong>
+                        <span>{c.dong}</span>
+                      </button>
+                      <ShelterCandidateFacts candidate={c} />
+                      <button
+                        type="button"
+                        className="shelter-add"
+                        onClick={() => {
+                          state.add(c);
+                          onFocus(c);
+                        }}
+                      >
+                        선택에 추가
+                      </button>
+                    </article>
+                  </li>
+                ))}
+              </ol>
+              {!state.data.candidates.length && (
+                <p className="population-note">
+                  현재 선택 조건에서 추가 고온 수혜가 있는 후보가 없습니다.
+                </p>
+              )}
+            </details>
             <details className="shelter-score-guide">
               <summary>점수 산정 기준</summary>
               <p>

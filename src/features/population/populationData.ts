@@ -1,7 +1,6 @@
 import { getDefaultDataset } from '../dataset/api/datasetApi';
 import { useEffect, useState } from 'react';
 export type PopulationMonth = '202610' | '202606';
-export type PopulationMetric = 'share' | 'count';
 export interface PopulationStats {
   totalPopulation: number;
   population65Plus: number;
@@ -53,7 +52,6 @@ export interface PopulationLayerCommand {
   type: 'population';
   visible: boolean;
   month: PopulationMonth;
-  metric: PopulationMetric;
   shelters: boolean;
   shade: boolean;
   radius: 0 | 300 | 500;
@@ -61,12 +59,11 @@ export interface PopulationLayerCommand {
   data: PopulationData | null;
 }
 export const POPULATION_COLORS = ['#f1edf5', '#dfd3e9', '#c4aed6', '#a17fbc', '#7c529e', '#572d79'];
-export const populationBreaks = (metric: PopulationMetric) =>
-  metric === 'share' ? [15, 20, 25, 30, 35] : [1000, 2000, 3000, 4000, 5000];
-export function populationColor(value: number | null, metric: PopulationMetric) {
+export const populationBreaks = () => [15, 20, 25, 30, 35];
+export function populationColor(value: number | null) {
   if (value === null) return '#cbd5db';
   let i = 0;
-  for (const n of populationBreaks(metric)) if (value >= n) i++;
+  for (const n of populationBreaks()) if (value >= n) i++;
   return POPULATION_COLORS[i];
 }
 export function distanceMeters(
