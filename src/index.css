@@ -1,11 +1,7 @@
 @import './styles/typography.css';
 
-/* Match the app layout at 75% browser zoom while the browser stays at 100%. */
 html {
   --app-ui-scale: 0.75;
-  zoom: var(--app-ui-scale);
-  container-name: app-viewport;
-  container-type: size;
 }
 
 * {
@@ -13,11 +9,20 @@ html {
 }
 
 html,
-body,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* Scale only our UI. Browser annotation overlays appended to body stay in viewport coordinates. */
 #root {
   width: 100%;
   height: 100%;
   margin: 0;
+  zoom: var(--app-ui-scale);
+  container-name: app-viewport;
+  container-type: size;
 }
 
 body {
