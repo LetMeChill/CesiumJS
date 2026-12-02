@@ -14,12 +14,15 @@
     "map:prepare": "node scripts/generate-map-assets.mjs",
     "map:verify": "node scripts/verify-map-assets.mjs",
     "test:map": "node scripts/test-map-performance.mjs",
+    "test:map-recovery": "node scripts/test-map-recovery.mjs",
+    "test:annotation-scale": "node scripts/test-annotation-scale.mjs",
     "test:analysis": "node scripts/test-grid-analysis.mjs",
     "test:ranges": "node scripts/test-simulation-ranges.mjs",
     "test:trees": "node scripts/test-tree-availability.mjs",
     "test:policies": "node scripts/test-policy-review.mjs",
     "test:shelters": "node scripts/test-shelter-priorities.mjs",
-    "test:shades": "node scripts/test-shade-priorities.mjs"
+    "test:shades": "node scripts/test-shade-priorities.mjs",
+    "test:population-comparison": "node scripts/test-population-comparison.mjs"
   },
   "dependencies": {
     "cesium": "^1.146.0",
