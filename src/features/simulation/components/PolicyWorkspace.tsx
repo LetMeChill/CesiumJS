@@ -51,6 +51,39 @@ const reasonName = (reason: string | null) =>
       )[reason] ?? '현재 자료의 품질 조건을 충족하지 못했습니다.')
     : '';
 
+function xaiSummary(grid: PredictionGrid) {
+  const change = grid.deltaLstC;
+  if (change === null || !Number.isFinite(change))
+    return '현재 자료로는 온도 변화량을 계산할 수 없습니다.';
+  if (Math.abs(change) < 0.005) {
+    return '분석 결과, 지수별 온도 기여도를 합산한 해당 격자의 예측 지표면 온도 변화는 0.01℃ 미만입니다.';
+  }
+  const direction = change < 0 ? '감소' : '증가';
+  const outcome = `정책 적용 후 해당 격자의 예측 지표면 온도는 약 ${number(Math.abs(change))}℃ ${direction}합니다.`;
+  const explanation = grid.explanation;
+  if (!explanation)
+    return `분석 결과, ${outcome} 지수별 기여도 자료가 없어 원인을 설명할 수 없습니다.`;
+
+  const factors = [
+    { label: '식생 지수(NDVI)', ...explanation.ndvi },
+    { label: '수분 지수(NDMI)', ...explanation.ndmi },
+  ]
+    .filter((factor) => Math.abs(factor.contributionC) > 1e-8)
+    .sort((a, b) => Math.abs(b.contributionC) - Math.abs(a.contributionC));
+  const describe = (factor: (typeof factors)[number]) => {
+    const delta = factor.after - factor.before;
+    return `${factor.label} ${Math.abs(delta) < 1e-10 ? '변화' : delta > 0 ? '증가' : '감소'}`;
+  };
+  const drivers = factors.filter((factor) => factor.contributionC * change > 0).map(describe);
+  const opposing = factors.filter((factor) => factor.contributionC * change < 0).map(describe);
+  if (!drivers.length)
+    return `분석 결과, ${outcome} 제공된 기여도만으로 주된 요인을 특정하기 어렵습니다.`;
+  if (opposing.length) {
+    return `분석 결과, ${drivers.join('와 ')}가 온도 ${direction}에 기여했으며, ${opposing.join('와 ')}의 반대 기여를 반영한 ${outcome}`;
+  }
+  return `분석 결과, ${drivers.join('와 ')}가 온도 ${direction}에 기여하여 ${outcome}`;
+}
+
 function Metric({
   label,
   value,
@@ -530,11 +563,7 @@ export default function PolicyWorkspace({
                     ) : (
                       <>
                         <p className="policy-range-note">대표값 기준의 지수별 기여도입니다.</p>
-                        <h4>
-                          {change != null && Math.abs(change) < 0.005
-                            ? '분석 결과, 정책 적용 후 해당 격자의 지표면 온도 변화는 0.01℃ 미만입니다.'
-                            : `분석 결과, 정책 적용 후 해당 격자의 지표면 온도는 약 ${number(Math.abs(change ?? 0))}℃ ${change != null && change < 0 ? '감소' : '증가'}합니다.`}
-                        </h4>
+                        <h4>{xaiSummary(grid)}</h4>
                         {hasExplanation && (
                           <div className="policy-contributions">
                             <div>

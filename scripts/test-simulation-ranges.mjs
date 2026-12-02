@@ -170,6 +170,26 @@ try {
     if ((!xai && mode === 'range-failure') || (xai && mode === 'xai-failure'))
       return route.fulfill({ status: 503, json: { success: false } });
     const data = response(policy, xai);
+    if (xai && ['mixed-xai', 'warming-xai', 'small-xai'].includes(mode)) {
+      const selected =
+        policy === 'green-roof'
+          ? data.result.grid
+          : data.result.grids.find((g) => g.gridId === 'A');
+      const change = mode === 'warming-xai' ? 0.4 : mode === 'small-xai' ? 0.004 : -0.4;
+      selected.deltaLstC = change;
+      selected.scenarioPredictedLstC = selected.baselinePredictedLstC + change;
+      selected.explanation.ndvi = {
+        before: 0.1,
+        after: 0.2,
+        contributionC: mode === 'warming-xai' ? 0.5 : mode === 'small-xai' ? 0.002 : -0.5,
+      };
+      selected.explanation.ndmi = {
+        before: 0.2,
+        after: 0.1,
+        contributionC: mode === 'warming-xai' ? -0.1 : mode === 'small-xai' ? 0.002 : 0.1,
+      };
+    }
+
     if (!xai && mode === 'unavailable')
       Object.assign(
         data.result.grids.find((g) => g.gridId === 'A'),
@@ -198,6 +218,13 @@ try {
   assert.match(await metrics.innerText(), /42.40\s*~\s*43.20/);
   assert.match(await metrics.innerText(), /−0.60\s*~\s*\+0.20/);
   await page.getByText('−0.26℃', { exact: true }).waitFor();
+  await page
+    .getByRole('heading', {
+      name: '분석 결과, 식생 지수(NDVI) 증가와 수분 지수(NDMI) 증가가 온도 감소에 기여하여 정책 적용 후 해당 격자의 예측 지표면 온도는 약 0.40℃ 감소합니다.',
+      exact: true,
+    })
+    .waitFor();
+
   await page.locator('.grid-analysis-evidence dl > div').last().waitFor();
   const colors = await metrics
     .locator('.policy-range-metric')
@@ -222,6 +249,34 @@ try {
   );
   if (out) await page.screenshot({ path: `${out}/roof-range-mobile.png`, fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
+
+  for (const [scenario, pieces] of [
+    [
+      'mixed-xai',
+      [
+        '식생 지수(NDVI) 증가가 온도 감소에 기여',
+        '수분 지수(NDMI) 감소의 반대 기여',
+        '약 0.40℃ 감소합니다.',
+      ],
+    ],
+    [
+      'warming-xai',
+      [
+        '식생 지수(NDVI) 증가가 온도 증가에 기여',
+        '수분 지수(NDMI) 감소의 반대 기여',
+        '약 0.40℃ 증가합니다.',
+      ],
+    ],
+    ['small-xai', ['지수별 온도 기여도를 합산', '0.01℃ 미만입니다.']],
+  ]) {
+    mode = scenario;
+    await open();
+    await run();
+    const summary = page.locator('.policy-interpretation h4').first();
+    await summary.waitFor();
+    const text = await summary.innerText();
+    for (const piece of pieces) assert(text.includes(piece), `${scenario}: ${text}`);
+  }
   mode = 'range-failure';
   await open();
   await run();
