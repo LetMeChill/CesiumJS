@@ -21,10 +21,6 @@
   padding: 8px;
   font: inherit;
 }
-.thermal-comfort-card > span {
-  font-size: 14px;
-  font-weight: 700;
-}
 .thermal-comfort-card .comfort-conditions {
   display: block;
 }

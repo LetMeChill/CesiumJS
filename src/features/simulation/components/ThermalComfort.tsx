@@ -151,7 +151,7 @@ export function ThermalComfortCard({ datasetId, gridId }: { datasetId: number; g
   const value = useComfort(datasetId, gridId, policy, conditions);
   return (
     <section className="temperature-card thermal-comfort-card" aria-label="선택 격자 체감온도">
-      <span>{policy === 'green-roof' ? '옥상 이용자 체감온도' : '보행자 체감온도'}</span>
+      <span>{policy === 'green-roof' ? '옥상 이용자 체감온도' : '보행자 체감온도'} (UTCI)</span>
       <strong className={value.data?.baseline == null ? 'comfort-empty' : undefined}>
         {value.data?.baseline != null ? (
           <>
@@ -201,7 +201,7 @@ export function ThermalComfortComparison({
   return (
     <section className="comfort-comparison" aria-label={`${label} 적용 전후 비교`}>
       <h3 className="result-section-heading">
-        2. <span className="result-temperature-title">{label}</span> 비교{' '}
+        2. <span className="result-temperature-title">{label} (UTCI)</span> 비교{' '}
         <small className="result-policy-subtitle">
           ({policy === 'green-roof' ? '옥상녹화' : '가로수 식재'} 적용 전후)
         </small>
