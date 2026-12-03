@@ -1,3 +1,4 @@
+import { ThermalComfortCard } from '../../simulation/components/ThermalComfort';
 import { useShelterPriorities, type ShelterCandidate } from '../../population/shelterPriorities';
 import { captureFailureMessage } from '../utils/mapSnapshot';
 import QuickDongNavigation from '../../population/QuickDongNavigation';
@@ -324,6 +325,10 @@ export default function VworldMap() {
     if (heatmapReady) send({ type: 'dong-boundary', dong: quickDong });
   }, [heatmapReady, quickDong]);
   function navigateDong(dong: DongFeature) {
+    if (mode === 'heat' && quickDongCode === dong.properties.dongCode) {
+      setQuickDongCode(null);
+      return;
+    }
     setQuickDongCode(dong.properties.dongCode);
     if (mode === 'population') selectPopulation(dongSelection(dong));
     send({ type: 'dong-boundary', dong, focus: true });
@@ -695,7 +700,7 @@ export default function VworldMap() {
               정책 적용 검토 <span aria-hidden="true">→</span>
             </button>
           )}
-          <div className="temperature-card">
+          <div className="temperature-card lst-temperature-card">
             <span>관측 지표면온도 · LST</span>
             <strong>
               {selected?.lstC != null ? selected.lstC.toFixed(1) : '—'}
@@ -709,6 +714,9 @@ export default function VworldMap() {
                 : '지도에서 바닥을 클릭해 격자를 선택하세요.'}
             </p>
           </div>
+          {selected && dataset && (
+            <ThermalComfortCard datasetId={dataset.datasetId} gridId={selected.gridId} />
+          )}
           <h3 className="grid-info-heading">격자 정보</h3>
           <dl className="detail-list grid-info-list">
             <dt>격자 ID</dt>

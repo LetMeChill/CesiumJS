@@ -1,3 +1,4 @@
+import { ThermalComfortComparison } from './ThermalComfort';
 import PolicyEvidencePanel from '../../policy/PolicyEvidencePanel';
 import { useEffect, useRef, useState } from 'react';
 import type { DatasetSummary } from '../../dataset/api/datasetApi';
@@ -508,7 +509,12 @@ export default function PolicyWorkspace({
         {step === 3 && (
           <>
             <div className="policy-section-title">
-              <h3 className="result-section-heading">1. {policyName(policy)} 적용 전후 비교</h3>
+              <h3 className="result-section-heading">
+                1. <span className="result-temperature-title">지표면 온도</span> 비교{' '}
+                <small className="result-policy-subtitle">
+                  ({policy === 'green-roof' ? '옥상 녹화' : '가로수 식재'} 적용 전후)
+                </small>
+              </h3>
             </div>
             {loading && (
               <div className="policy-loading" role="status">
@@ -525,7 +531,7 @@ export default function PolicyWorkspace({
                 </button>
               </div>
             )}
-            {error && !grid && <GridAnalysisPanel analysis={gridAnalysis} />}
+            {error && !grid && <GridAnalysisPanel analysis={gridAnalysis} sectionNumber={4} />}
             {(result || rangeResult || loading || rangeLoading) && (
               <>
                 <p className="policy-range-note">
@@ -560,6 +566,11 @@ export default function PolicyWorkspace({
                 </div>
               </>
             )}
+            <ThermalComfortComparison
+              datasetId={dataset.datasetId}
+              gridId={selected.gridId}
+              policy={policy}
+            />
             {displayedRangeError && (
               <div className="policy-alert" role="alert">
                 <strong>예측 범위를 불러오지 못했습니다.</strong>
@@ -578,9 +589,9 @@ export default function PolicyWorkspace({
               <>
                 <section className="policy-interpretation-section" aria-label="XAI 분석 결과">
                   <h3 className="result-section-heading">
-                    2. XAI 분석 결과{' '}
+                    3. XAI 분석 결과{' '}
                     <small className="policy-xai-definition">
-                      XAI란 AI의 분석 결과의 이유를 설명해주는 설명 AI
+                      XAI: AI의 분석 결과의 이유를 설명해주는 설명 AI
                     </small>
                   </h3>
                   <div className="policy-interpretation">
@@ -634,7 +645,7 @@ export default function PolicyWorkspace({
                     )}
                   </div>
                 </section>
-                <GridAnalysisPanel analysis={gridAnalysis} />
+                <GridAnalysisPanel analysis={gridAnalysis} sectionNumber={4} />
                 <div className="policy-result-bottom">
                   <section className="policy-feature-table">
                     <h3>모델 입력은 어떻게 바뀌었나요?</h3>

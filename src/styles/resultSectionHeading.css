@@ -12,3 +12,12 @@
     font-size: 21px;
   }
 }
+
+.result-section-heading .result-temperature-title {
+  color: #2360ae;
+}
+.result-section-heading .result-policy-subtitle {
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0;
+}

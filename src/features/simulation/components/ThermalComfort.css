@@ -1,0 +1,75 @@
+.comfort-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+.comfort-conditions label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+.comfort-conditions select {
+  max-width: 100%;
+  background: #fff;
+  color: #263c3b;
+  border: 1px solid #cfd9d3;
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+}
+.thermal-comfort-card > span {
+  font-size: 14px;
+  font-weight: 700;
+}
+.thermal-comfort-card .comfort-conditions {
+  display: block;
+}
+.thermal-comfort-card .comfort-conditions label {
+  font-size: 13px;
+}
+.thermal-comfort-card .comfort-source {
+  margin-top: 12px;
+}
+.temperature-card > strong.comfort-empty,
+.comfort-metrics .policy-metric > strong.comfort-empty {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+.comfort-comparison {
+  margin: 24px 0;
+}
+.comfort-comparison h4 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.comfort-source,
+.comfort-unavailable,
+.comfort-error,
+.comfort-comparison > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #536960;
+}
+.comfort-error button {
+  border: 1px solid #bbcfc5;
+  border-radius: 6px;
+  background: white;
+  color: #294b3f;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.comfort-shade-area strong {
+  color: #263c3b;
+}
+@media (max-width: 600px) {
+  .comfort-conditions label {
+    flex: 1 1 150px;
+  }
+  .comfort-metrics .policy-metric > strong {
+    font-size: 30px;
+  }
+}

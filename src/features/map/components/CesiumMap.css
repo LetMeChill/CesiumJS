@@ -621,3 +621,9 @@ summary:focus-visible {
 .grid-info-list .grid-reference-date {
   color: #c62828;
 }
+
+.lst-temperature-card > span,
+.lst-temperature-card > p {
+  font-size: 14px;
+  font-weight: 700;
+}

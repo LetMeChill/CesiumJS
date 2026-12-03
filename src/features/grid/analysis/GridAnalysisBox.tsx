@@ -41,7 +41,13 @@ export default function GridAnalysisBox({
   return <GridAnalysisPanel analysis={analysis} />;
 }
 
-export function GridAnalysisPanel({ analysis }: { analysis: GridAnalysisState }) {
+export function GridAnalysisPanel({
+  analysis,
+  sectionNumber = 3,
+}: {
+  analysis: GridAnalysisState;
+  sectionNumber?: number;
+}) {
   const { data, loading, error, retry } = analysis;
   const retryable = error || (data && ['BUSY', 'UNAVAILABLE'].includes(data.status));
   return (
@@ -50,7 +56,7 @@ export function GridAnalysisPanel({ analysis }: { analysis: GridAnalysisState })
       aria-label="선택한 격자 지표면 온도 원인 분석"
       aria-busy={loading}
     >
-      <h3 className="result-section-heading">3. 선택한 격자 지표면 온도 원인 분석</h3>
+      <h3 className="result-section-heading">{sectionNumber}. 선택한 격자 지표면 온도 원인 분석</h3>
       <div className="grid-analysis-box">
         <div aria-live="polite">
           {loading ? (
