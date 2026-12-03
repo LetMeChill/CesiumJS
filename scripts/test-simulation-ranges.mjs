@@ -154,6 +154,7 @@ try {
     release;
   await page.route('**/simulations/**', async (route) => {
     const path = new URL(route.request().url()).pathname;
+    if (path.includes('/utci')) return route.fulfill({ status: 503, json: { success: false } });
     const xai = path.endsWith('/explain');
     const policy = path.includes('street-trees') ? 'street-trees' : 'green-roof';
     const body = route.request().postDataJSON();
@@ -211,7 +212,7 @@ try {
   };
   const waitFor = () =>
     page.locator('.policy-range-metric').first().getByText('식생 표본의 10~90분위').waitFor();
-  const metrics = page.locator('.policy-metrics');
+  const metrics = page.locator('.policy-metrics:not(.comfort-metrics)');
   await open();
   await run();
   await waitFor();

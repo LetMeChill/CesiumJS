@@ -22,7 +22,8 @@
     "test:policies": "node scripts/test-policy-review.mjs",
     "test:shelters": "node scripts/test-shelter-priorities.mjs",
     "test:shades": "node scripts/test-shade-priorities.mjs",
-    "test:population-comparison": "node scripts/test-population-comparison.mjs"
+    "test:population-comparison": "node scripts/test-population-comparison.mjs",
+    "test:comfort": "node scripts/test-thermal-comfort.mjs"
   },
   "dependencies": {
     "cesium": "^1.146.0",
