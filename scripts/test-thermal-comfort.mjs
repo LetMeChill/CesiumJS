@@ -139,7 +139,7 @@ try {
     });
   });
   await page.goto(`http://localhost:${port}/__comfort`);
-  const card = page.getByRole('region', { name: '선택 격자 체감온도', exact: true });
+  const card = page.getByRole('region', { name: '해당 격자 체감온도(UTCI)', exact: true });
   const comparison = page.locator('.comfort-comparison');
   await card.getByText('30.17', { exact: false }).waitFor();
   await comparison.getByText('−1.62', { exact: false }).waitFor();
@@ -176,8 +176,8 @@ try {
   await page.evaluate(() => window.showComfort('NONE'));
   await card.getByText('이 격자에는 계산 대상 옥상이 없습니다.').waitFor();
   assert.equal(await card.locator('strong').innerText(), '계산 불가');
-  await card.getByLabel('평가 대상').selectOption('street-trees');
-  await card.getByText(/계산 대상 보행 대표점이 없습니다/).waitFor();
+  assert.equal(await card.getByLabel('평가 대상').count(), 0);
+  await card.getByText('해당 격자 체감온도(UTCI)', { exact: true }).waitFor();
   mode = 'fail';
   await page.evaluate(() => window.showComfort('A'));
   await comparison.getByRole('button', { name: '체감온도 다시 불러오기' }).waitFor();
@@ -210,7 +210,6 @@ try {
     await page.unroute('**/data/policy-availability-20260616.json');
     await page.setViewportSize({ width: 1388, height: 900 });
     await page.evaluate(() => window.showComfort('mch30_v1_c3870_r4058'));
-    await card.getByLabel('평가 대상').selectOption('green-roof');
     await comparison.getByLabel('기존 지붕 재질').selectOption('concrete');
     await comparison.getByLabel('녹화 후 수분 상태').selectOption('wet');
     await comparison.getByText('−1.62', { exact: false }).waitFor();
@@ -218,11 +217,9 @@ try {
     await comparison.getByText('28.55', { exact: false }).waitFor();
     await page.screenshot({ path: 'test-results/thermal-comfort-live-roof.png', fullPage: true });
     await page.evaluate(() => window.showComfort('mch30_v1_c3958_r3979', 'street-trees'));
-    await card.getByLabel('평가 대상').selectOption('street-trees');
     await comparison.getByLabel('수관 높이').selectOption('5');
     await comparison.getByText('−2.38', { exact: false }).waitFor();
     await comparison.getByText('4.72㎡', { exact: false }).waitFor();
-    await card.getByText('32.94', { exact: false }).waitFor();
     await page.screenshot({ path: 'test-results/thermal-comfort-live-tree.png', fullPage: true });
     console.log(
       'PASS: live Spring/Python roof and pedestrian results rendered through Vite proxy.',

@@ -146,12 +146,14 @@ function Status({ value }: { value: ReturnType<typeof useComfort> }) {
   );
 }
 export function ThermalComfortCard({ datasetId, gridId }: { datasetId: number; gridId: string }) {
-  const [policy, setPolicy] = useState<Policy>('green-roof');
   const [conditions, setConditions] = useState(defaults);
-  const value = useComfort(datasetId, gridId, policy, conditions);
+  const value = useComfort(datasetId, gridId, 'green-roof', conditions);
   return (
-    <section className="temperature-card thermal-comfort-card" aria-label="선택 격자 체감온도">
-      <span>{policy === 'green-roof' ? '옥상 이용자 체감온도' : '보행자 체감온도'} (UTCI)</span>
+    <section
+      className="temperature-card thermal-comfort-card"
+      aria-label="해당 격자 체감온도(UTCI)"
+    >
+      <span>해당 격자 체감온도(UTCI)</span>
       <strong className={value.data?.baseline == null ? 'comfort-empty' : undefined}>
         {value.data?.baseline != null ? (
           <>
@@ -167,17 +169,12 @@ export function ThermalComfortCard({ datasetId, gridId }: { datasetId: number; g
         )}
       </strong>
       <Status value={value} />
-      <p>정책 적용 전 추정값입니다.</p>
-      <div className="comfort-conditions">
-        <label>
-          평가 대상
-          <select value={policy} onChange={(e) => setPolicy(e.target.value as Policy)}>
-            <option value="green-roof">옥상 이용자</option>
-            <option value="street-trees">보행자</option>
-          </select>
-        </label>
-      </div>
-      <Conditions policy={policy} conditions={conditions} onChange={setConditions} baselineOnly />
+      <Conditions
+        policy="green-roof"
+        conditions={conditions}
+        onChange={setConditions}
+        baselineOnly
+      />
       <p className="comfort-source">
         2026. 6. 16. 관측 시점 기준
         <br />
